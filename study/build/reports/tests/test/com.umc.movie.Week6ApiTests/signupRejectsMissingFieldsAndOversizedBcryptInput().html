@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - signupRejectsMissingFieldsAndOversizedBcryptInput()</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<div class="breadcrumbs">
+<a class="breadcrumb" href="../index.html">all</a> &gt; 
+<a class="breadcrumb" href="index.html">com.umc.movie.Week6ApiTests</a> &gt; 
+<span class="breadcrumb">signupRejectsMissingFieldsAndOversizedBcryptInput()</span>
+</div>
+<div class="tab-container">
+<ul class="tabLinks">
+<li>
+<a class="successGroup" href="#">Gradle Test Run :test</a>
+</li>
+</ul>
+<div class="tab">
+<h2>Gradle Test Run :test</h2>
+<h1>signupRejectsMissingFieldsAndOversizedBcryptInput()</h1>
+<div class="tab-container">
+<ul class="tabLinks">
+<li>
+<a class="" href="#">summary</a>
+</li>
+<li>
+<a class="" href="#">standard output</a>
+</li>
+</ul>
+<div class="tab">
+<h2>summary</h2>
+<div>
+<div class="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox">
+<div class="counter">1</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox">
+<div class="counter">0</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox">
+<div class="counter">0</div>
+<p>skipped</p>
+</div>
+</td>
+<td>
+<div class="infoBox duration">
+<div class="counter">0.006s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox success successRate">
+<div class="percent">100%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="tab">
+<h2>standard output</h2>
+<span class="code">
+<pre id="root-0-test-stdout-signupRejectsMissingFieldsAndOversizedBcryptInput()">2026-11-10T15:50:59.936+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#signUp(SignUpRequest)
+2026-11-10T15:50:59.936+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read &quot;application/json;charset=UTF-8&quot; to [SignUpRequest[email=null, password=null, nickname=null]]
+2026-11-10T15:50:59.937+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleValidation(MethodArgumentNotValidException)
+2026-11-10T15:50:59.937+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:59.937+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=COMMON4001, message=email: 이메일을 입력해주세요. / nickname: 닉네임을 입력해주세요. / (truncated)...]
+2026-11-10T15:50:59.937+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.umc.movie.dto.ApiResponse&lt;com.umc.movie.dto.MemberResponse&gt;&gt; com.umc.movie.controller.MemberController.signUp(com.umc.movie.dto.SignUpRequest) with 3 errors: [Field error in object 'signUpRequest' on field 'password': rejected value [null]; codes [NotBlank.signUpRequest.password,NotBlank.password,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpRequest.password,password]; arguments []; default message [password]]; default message [비밀번호를 입력해주세요.]] [Field error in object 'signUpRequest' on field 'email': rejected value [null]; codes [NotBlank.signUpRequest.email,NotBlank.email,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpRequest.email,email]; arguments []; default message [email]]; default message [이메일을 입력해주세요.]] [Field error in object 'signUpRequest' on field 'nickname': rejected value [null]; codes [NotBlank.signUpRequest.nickname,NotBlank.nickname,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [signUpRequest.nickname,nickname]; arguments []; default message [nickname]]; default message [닉네임을 입력해주세요.]] ]
+2026-11-10T15:50:59.938+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#signUp(SignUpRequest)
+2026-11-10T15:50:59.938+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read &quot;application/json;charset=UTF-8&quot; to [SignUpRequest[email=long@example.com, password=Umc!1234가가가가가가가가가가가가가가가가가가가가가가, nickname=정상닉네임]]
+2026-11-10T15:50:59.939+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:59.939+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:59.939+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=COMMON4001, message=비밀번호는 UTF-8 기준 72바이트 이하로 입력해주세요., result=null]]
+2026-11-10T15:50:59.939+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 비밀번호는 UTF-8 기준 72바이트 이하로 입력해주세요.]
+</pre>
+<button class="clipboard-copy-btn" aria-label="Copy to clipboard" data-copy-element-id="root-0-test-stdout-signupRejectsMissingFieldsAndOversizedBcryptInput()">Copy</button>
+</span>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="https://www.gradle.org">Gradle 9.7.1</a> at 2026. 11. 10. 오후 3:51:00</p>
+</div>
+</div>
+</body>
+</html>

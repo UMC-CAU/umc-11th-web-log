@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - profileUsesTokenIdentityAndAllowsOwnNicknameButRejectsOthers()</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<div class="breadcrumbs">
+<a class="breadcrumb" href="../index.html">all</a> &gt; 
+<a class="breadcrumb" href="index.html">com.umc.movie.Week7ApiTests</a> &gt; 
+<span class="breadcrumb">profileUsesTokenIdentityAndAllowsOwnNicknameButRejectsOthers()</span>
+</div>
+<div class="tab-container">
+<ul class="tabLinks">
+<li>
+<a class="successGroup" href="#">Gradle Test Run :test</a>
+</li>
+</ul>
+<div class="tab">
+<h2>Gradle Test Run :test</h2>
+<h1>profileUsesTokenIdentityAndAllowsOwnNicknameButRejectsOthers()</h1>
+<div class="tab-container">
+<ul class="tabLinks">
+<li>
+<a class="" href="#">summary</a>
+</li>
+<li>
+<a class="" href="#">standard output</a>
+</li>
+</ul>
+<div class="tab">
+<h2>summary</h2>
+<div>
+<div class="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox">
+<div class="counter">1</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox">
+<div class="counter">0</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox">
+<div class="counter">0</div>
+<p>skipped</p>
+</div>
+</td>
+<td>
+<div class="infoBox duration">
+<div class="counter">0.256s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox success successRate">
+<div class="percent">100%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="tab">
+<h2>standard output</h2>
+<span class="code">
+<pre id="root-0-test-stdout-profileUsesTokenIdentityAndAllowsOwnNicknameButRejectsOthers()">2026-11-10T15:50:57.296+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#signUp(SignUpRequest)
+2026-11-10T15:50:57.299+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read &quot;application/json;charset=UTF-8&quot; to [SignUpRequest[email=profile@example.com, password=Umc!1234, nickname=회원profile]]
+2026-11-10T15:50:57.309+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.email=? fetch first ? rows only
+2026-11-10T15:50:57.311+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.nickname=? fetch first ? rows only
+2026-11-10T15:50:57.356+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : insert into member (email,nickname,password,member_id) values (?,?,?,default)
+2026-11-10T15:50:57.357+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.357+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON201, message=회원가입에 성공했습니다., result=MemberResponse[memberId=4, (truncated)...]
+2026-11-10T15:50:57.360+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.email=?
+2026-11-10T15:50:57.362+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.member_id=?
+2026-11-10T15:50:57.363+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#signUp(SignUpRequest)
+2026-11-10T15:50:57.365+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read &quot;application/json;charset=UTF-8&quot; to [SignUpRequest[email=other@example.com, password=Umc!1234, nickname=회원other]]
+2026-11-10T15:50:57.365+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.email=? fetch first ? rows only
+2026-11-10T15:50:57.366+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.nickname=? fetch first ? rows only
+2026-11-10T15:50:57.410+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : insert into member (email,nickname,password,member_id) values (?,?,?,default)
+2026-11-10T15:50:57.411+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.411+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON201, message=회원가입에 성공했습니다., result=MemberResponse[memberId=5, (truncated)...]
+2026-11-10T15:50:57.412+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.email=?
+2026-11-10T15:50:57.412+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.member_id=?
+2026-11-10T15:50:57.413+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.AuthController#login(LoginRequest)
+2026-11-10T15:50:57.413+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read &quot;application/json;charset=UTF-8&quot; to [LoginRequest[email=profile@example.com, password=Umc!1234]]
+2026-11-10T15:50:57.414+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.email=?
+2026-11-10T15:50:57.459+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.459+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON200, message=로그인에 성공했습니다., result=LoginResponse[nickname=회원pr (truncated)...]
+2026-11-10T15:50:57.463+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#getMyInfo(Long)
+2026-11-10T15:50:57.489+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.490+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON200, message=회원 정보를 조회했습니다., result=MemberInfoResponse[email= (truncated)...]
+2026-11-10T15:50:57.492+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#updateMyInfo(Long, MemberUpdateRequest)
+2026-11-10T15:50:57.493+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read &quot;application/json;charset=UTF-8&quot; to [MemberUpdateRequest[nickname=회원profile]]
+2026-11-10T15:50:57.503+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.nickname=? and m1_0.member_id&lt;&gt;? fetch first ? rows only
+2026-11-10T15:50:57.505+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.505+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON200, message=회원 정보를 수정했습니다., result=MemberInfoResponse[email= (truncated)...]
+2026-11-10T15:50:57.505+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#updateMyInfo(Long, MemberUpdateRequest)
+2026-11-10T15:50:57.507+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read &quot;application/json;charset=UTF-8&quot; to [MemberUpdateRequest[nickname=회원other]]
+2026-11-10T15:50:57.508+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.nickname=? and m1_0.member_id&lt;&gt;? fetch first ? rows only
+2026-11-10T15:50:57.509+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.510+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.510+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=MEMBER409_1, message=이미 사용 중인 닉네임입니다., result=null]]
+2026-11-10T15:50:57.510+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 이미 사용 중인 닉네임입니다.]
+2026-11-10T15:50:57.511+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#updateMyInfo(Long, MemberUpdateRequest)
+2026-11-10T15:50:57.512+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read &quot;application/json;charset=UTF-8&quot; to [MemberUpdateRequest[nickname= ]]
+2026-11-10T15:50:57.512+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleValidation(MethodArgumentNotValidException)
+2026-11-10T15:50:57.513+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.513+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=COMMON4001, message=nickname: 닉네임은 2자 이상 12자 이하여야 합니다. / nickname: (truncated)...]
+2026-11-10T15:50:57.513+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public org.springframework.http.ResponseEntity&lt;com.umc.movie.dto.ApiResponse&lt;com.umc.movie.dto.MemberInfoResponse&gt;&gt; com.umc.movie.controller.MemberController.updateMyInfo(java.lang.Long,com.umc.movie.dto.MemberUpdateRequest) with 2 errors: [Field error in object 'memberUpdateRequest' on field 'nickname': rejected value [ ]; codes [Size.memberUpdateRequest.nickname,Size.nickname,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [memberUpdateRequest.nickname,nickname]; arguments []; default message [nickname],12,2]; default message [닉네임은 2자 이상 12자 이하여야 합니다.]] [Field error in object 'memberUpdateRequest' on field 'nickname': rejected value [ ]; codes [NotBlank.memberUpdateRequest.nickname,NotBlank.nickname,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [memberUpdateRequest.nickname,nickname]; arguments []; default message [nickname]]; default message [닉네임을 입력해주세요.]] ]
+2026-11-10T15:50:57.513+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#updateMyInfo(Long, MemberUpdateRequest)
+2026-11-10T15:50:57.515+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read &quot;application/json;charset=UTF-8&quot; to [MemberUpdateRequest[nickname=가]]
+2026-11-10T15:50:57.515+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleValidation(MethodArgumentNotValidException)
+2026-11-10T15:50:57.515+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.515+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=COMMON4001, message=nickname: 닉네임은 2자 이상 12자 이하여야 합니다., result=nul (truncated)...]
+2026-11-10T15:50:57.515+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public org.springframework.http.ResponseEntity&lt;com.umc.movie.dto.ApiResponse&lt;com.umc.movie.dto.MemberInfoResponse&gt;&gt; com.umc.movie.controller.MemberController.updateMyInfo(java.lang.Long,com.umc.movie.dto.MemberUpdateRequest): [Field error in object 'memberUpdateRequest' on field 'nickname': rejected value [가]; codes [Size.memberUpdateRequest.nickname,Size.nickname,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [memberUpdateRequest.nickname,nickname]; arguments []; default message [nickname],12,2]; default message [닉네임은 2자 이상 12자 이하여야 합니다.]] ]
+2026-11-10T15:50:57.517+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#updateMyInfo(Long, MemberUpdateRequest)
+2026-11-10T15:50:57.518+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read &quot;application/json;charset=UTF-8&quot; to [MemberUpdateRequest[nickname=가가가가가가가가가가가가가]]
+2026-11-10T15:50:57.518+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleValidation(MethodArgumentNotValidException)
+2026-11-10T15:50:57.518+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.518+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=COMMON4001, message=nickname: 닉네임은 2자 이상 12자 이하여야 합니다., result=nul (truncated)...]
+2026-11-10T15:50:57.519+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public org.springframework.http.ResponseEntity&lt;com.umc.movie.dto.ApiResponse&lt;com.umc.movie.dto.MemberInfoResponse&gt;&gt; com.umc.movie.controller.MemberController.updateMyInfo(java.lang.Long,com.umc.movie.dto.MemberUpdateRequest): [Field error in object 'memberUpdateRequest' on field 'nickname': rejected value [가가가가가가가가가가가가가]; codes [Size.memberUpdateRequest.nickname,Size.nickname,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [memberUpdateRequest.nickname,nickname]; arguments []; default message [nickname],12,2]; default message [닉네임은 2자 이상 12자 이하여야 합니다.]] ]
+2026-11-10T15:50:57.520+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#updateMyInfo(Long, MemberUpdateRequest)
+2026-11-10T15:50:57.520+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read &quot;application/json;charset=UTF-8&quot; to [MemberUpdateRequest[nickname=수정닉네임]]
+2026-11-10T15:50:57.521+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.nickname=? and m1_0.member_id&lt;&gt;? fetch first ? rows only
+2026-11-10T15:50:57.525+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : update member set email=?,nickname=?,password=? where member_id=?
+2026-11-10T15:50:57.527+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.527+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON200, message=회원 정보를 수정했습니다., result=MemberInfoResponse[email= (truncated)...]
+</pre>
+<button class="clipboard-copy-btn" aria-label="Copy to clipboard" data-copy-element-id="root-0-test-stdout-profileUsesTokenIdentityAndAllowsOwnNicknameButRejectsOthers()">Copy</button>
+</span>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="https://www.gradle.org">Gradle 9.7.1</a> at 2026. 11. 10. 오후 3:51:00</p>
+</div>
+</div>
+</body>
+</html>

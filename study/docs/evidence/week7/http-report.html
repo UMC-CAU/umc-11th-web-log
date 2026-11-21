@@ -1,0 +1,252 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<title>7주차 실제 HTTP 검증 기록</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:1180px;margin:36px auto;padding:0 24px;background:#f3f5f8;color:#172033}
+article{background:white;border:1px solid #dae0ea;border-radius:12px;margin:24px 0;padding:24px;break-inside:avoid}
+h2{font-size:20px}b{float:right;color:#146349}article>div{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6fa;padding:18px;font:14px/1.6 Consolas,monospace}
+@media(max-width:700px){article>div{grid-template-columns:1fr}}
+</style><h1>7주차 JWT 로그인·인증·인가 검증</h1><p>2026-11-10T06:53:46.436Z · demo / H2</p>
+<p>실행 중인 서버에서 받은 실제 HTTP 응답입니다. 토큰과 비밀번호는 제거했습니다. Postman 화면 캡처가 아닙니다.</p><article id="signup-a"><h2>A 회원가입 <b>HTTP 201</b></h2>
+  <p>POST http://127.0.0.1:18087/members</p><p>Authorization 헤더 없음</p>
+  <div><section><h3>요청</h3><pre>{
+  "email": "week7-a-1794293625635@example.com",
+  "password": "[REDACTED]",
+  "nickname": "회원A3625635"
+}</pre></section>
+  <section><h3>실제 응답</h3><pre>{
+  "isSuccess": true,
+  "code": "COMMON201",
+  "message": "회원가입에 성공했습니다.",
+  "result": {
+    "memberId": 3,
+    "email": "week7-a-1794293625635@example.com",
+    "nickname": "회원A3625635"
+  }
+}</pre></section></div></article>
+<article id="signup-b"><h2>B 회원가입 <b>HTTP 201</b></h2>
+  <p>POST http://127.0.0.1:18087/members</p><p>Authorization 헤더 없음</p>
+  <div><section><h3>요청</h3><pre>{
+  "email": "week7-b-1794293625635@example.com",
+  "password": "[REDACTED]",
+  "nickname": "회원B3625635"
+}</pre></section>
+  <section><h3>실제 응답</h3><pre>{
+  "isSuccess": true,
+  "code": "COMMON201",
+  "message": "회원가입에 성공했습니다.",
+  "result": {
+    "memberId": 4,
+    "email": "week7-b-1794293625635@example.com",
+    "nickname": "회원B3625635"
+  }
+}</pre></section></div></article>
+<article id="login-a"><h2>A 로그인 성공 <b>HTTP 200</b></h2>
+  <p>POST http://127.0.0.1:18087/auth/login</p><p>Authorization 헤더 없음</p>
+  <div><section><h3>요청</h3><pre>{
+  "email": "week7-a-1794293625635@example.com",
+  "password": "[REDACTED]"
+}</pre></section>
+  <section><h3>실제 응답</h3><pre>{
+  "isSuccess": true,
+  "code": "COMMON200",
+  "message": "로그인에 성공했습니다.",
+  "result": {
+    "nickname": "회원A3625635",
+    "accessToken": "[REDACTED]"
+  }
+}</pre></section></div></article>
+<article id="login-b"><h2>B 로그인 성공 <b>HTTP 200</b></h2>
+  <p>POST http://127.0.0.1:18087/auth/login</p><p>Authorization 헤더 없음</p>
+  <div><section><h3>요청</h3><pre>{
+  "email": "week7-b-1794293625635@example.com",
+  "password": "[REDACTED]"
+}</pre></section>
+  <section><h3>실제 응답</h3><pre>{
+  "isSuccess": true,
+  "code": "COMMON200",
+  "message": "로그인에 성공했습니다.",
+  "result": {
+    "nickname": "회원B3625635",
+    "accessToken": "[REDACTED]"
+  }
+}</pre></section></div></article>
+<article id="rating-create"><h2>A 평점 등록 성공 <b>HTTP 201</b></h2>
+  <p>POST http://127.0.0.1:18087/ratings</p><p>Bearer [tokenA REDACTED]</p>
+  <div><section><h3>요청</h3><pre>{
+  "movieId": 550,
+  "score": 5,
+  "comment": "내가 작성한 평점"
+}</pre></section>
+  <section><h3>실제 응답</h3><pre>{
+  "isSuccess": true,
+  "code": "COMMON201",
+  "message": "평점 등록에 성공했습니다.",
+  "result": {
+    "ratingId": 4,
+    "movieId": 550,
+    "score": 5,
+    "comment": "내가 작성한 평점",
+    "createdAt": "2026-11-10T15:53:46.273599",
+    "updatedAt": "2026-11-10T15:53:46.273599"
+  }
+}</pre></section></div></article>
+<article id="rating-duplicate"><h2>동일 영화 중복 평점 <b>HTTP 409</b></h2>
+  <p>POST http://127.0.0.1:18087/ratings</p><p>Bearer [tokenA REDACTED]</p>
+  <div><section><h3>요청</h3><pre>{
+  "movieId": 550,
+  "score": 4
+}</pre></section>
+  <section><h3>실제 응답</h3><pre>{
+  "isSuccess": false,
+  "code": "RATING409_1",
+  "message": "이미 이 영화에 평점을 남기셨습니다.",
+  "result": null
+}</pre></section></div></article>
+<article id="rating-update"><h2>A 본인 평점 수정 <b>HTTP 200</b></h2>
+  <p>PATCH http://127.0.0.1:18087/ratings/4</p><p>Bearer [tokenA REDACTED]</p>
+  <div><section><h3>요청</h3><pre>{
+  "score": 3,
+  "comment": "본인이 수정한 평점"
+}</pre></section>
+  <section><h3>실제 응답</h3><pre>{
+  "isSuccess": true,
+  "code": "COMMON200",
+  "message": "평점 수정에 성공했습니다.",
+  "result": {
+    "ratingId": 4,
+    "movieId": 550,
+    "score": 3,
+    "comment": "본인이 수정한 평점",
+    "createdAt": "2026-11-10T15:53:46.273599",
+    "updatedAt": "2026-11-10T15:53:46.3000535"
+  }
+}</pre></section></div></article>
+<article id="rating-forbidden"><h2>B가 A 평점 수정 시도 <b>HTTP 403</b></h2>
+  <p>PATCH http://127.0.0.1:18087/ratings/4</p><p>Bearer [tokenB REDACTED]</p>
+  <div><section><h3>요청</h3><pre>{
+  "score": 1
+}</pre></section>
+  <section><h3>실제 응답</h3><pre>{
+  "isSuccess": false,
+  "code": "RATING403_1",
+  "message": "본인이 작성한 평점만 수정하거나 삭제할 수 있습니다.",
+  "result": null
+}</pre></section></div></article>
+<article id="token-missing"><h2>토큰 없이 내 정보 조회 <b>HTTP 401</b></h2>
+  <p>GET http://127.0.0.1:18087/members/me</p><p>Authorization 헤더 없음</p>
+  <div><section><h3>요청</h3><pre>null</pre></section>
+  <section><h3>실제 응답</h3><pre>{
+  "isSuccess": false,
+  "code": "AUTH401_2",
+  "message": "로그인이 필요한 요청입니다.",
+  "result": null
+}</pre></section></div></article>
+<article id="rating-missing"><h2>존재하지 않는 평점 삭제 <b>HTTP 404</b></h2>
+  <p>DELETE http://127.0.0.1:18087/ratings/999999999</p><p>Bearer [tokenA REDACTED]</p>
+  <div><section><h3>요청</h3><pre>null</pre></section>
+  <section><h3>실제 응답</h3><pre>{
+  "isSuccess": false,
+  "code": "RATING404_1",
+  "message": "해당 평점을 찾을 수 없습니다.",
+  "result": null
+}</pre></section></div></article>
+<article id="rating-delete"><h2>A 본인 평점 삭제 <b>HTTP 200</b></h2>
+  <p>DELETE http://127.0.0.1:18087/ratings/4</p><p>Bearer [tokenA REDACTED]</p>
+  <div><section><h3>요청</h3><pre>null</pre></section>
+  <section><h3>실제 응답</h3><pre>{
+  "isSuccess": true,
+  "code": "COMMON200",
+  "message": "평점을 삭제했습니다.",
+  "result": null
+}</pre></section></div></article>
+<article id="rating-list"><h2>삭제 후 공개 평점 목록 <b>HTTP 200</b></h2>
+  <p>GET http://127.0.0.1:18087/members/3/ratings</p><p>Authorization 헤더 없음</p>
+  <div><section><h3>요청</h3><pre>null</pre></section>
+  <section><h3>실제 응답</h3><pre>[]</pre></section></div></article>
+<article id="profile-get"><h2>토큰으로 내 정보 조회 <b>HTTP 200</b></h2>
+  <p>GET http://127.0.0.1:18087/members/me</p><p>Bearer [tokenA REDACTED]</p>
+  <div><section><h3>요청</h3><pre>null</pre></section>
+  <section><h3>실제 응답</h3><pre>{
+  "isSuccess": true,
+  "code": "COMMON200",
+  "message": "회원 정보를 조회했습니다.",
+  "result": {
+    "email": "week7-a-1794293625635@example.com",
+    "nickname": "회원A3625635",
+    "createdAt": "2026-11-10T15:53:45.991187"
+  }
+}</pre></section></div></article>
+<article id="profile-same"><h2>본인 닉네임 유지 허용 <b>HTTP 200</b></h2>
+  <p>PATCH http://127.0.0.1:18087/members/me</p><p>Bearer [tokenA REDACTED]</p>
+  <div><section><h3>요청</h3><pre>{
+  "nickname": "회원A3625635"
+}</pre></section>
+  <section><h3>실제 응답</h3><pre>{
+  "isSuccess": true,
+  "code": "COMMON200",
+  "message": "회원 정보를 수정했습니다.",
+  "result": {
+    "email": "week7-a-1794293625635@example.com",
+    "nickname": "회원A3625635",
+    "createdAt": "2026-11-10T15:53:45.991187"
+  }
+}</pre></section></div></article>
+<article id="profile-conflict"><h2>다른 회원의 닉네임 사용 차단 <b>HTTP 409</b></h2>
+  <p>PATCH http://127.0.0.1:18087/members/me</p><p>Bearer [tokenA REDACTED]</p>
+  <div><section><h3>요청</h3><pre>{
+  "nickname": "회원B3625635"
+}</pre></section>
+  <section><h3>실제 응답</h3><pre>{
+  "isSuccess": false,
+  "code": "MEMBER409_1",
+  "message": "이미 사용 중인 닉네임입니다.",
+  "result": null
+}</pre></section></div></article>
+<article id="profile-update"><h2>내 닉네임 수정 <b>HTTP 200</b></h2>
+  <p>PATCH http://127.0.0.1:18087/members/me</p><p>Bearer [tokenA REDACTED]</p>
+  <div><section><h3>요청</h3><pre>{
+  "nickname": "수정3625635"
+}</pre></section>
+  <section><h3>실제 응답</h3><pre>{
+  "isSuccess": true,
+  "code": "COMMON200",
+  "message": "회원 정보를 수정했습니다.",
+  "result": {
+    "email": "week7-a-1794293625635@example.com",
+    "nickname": "수정3625635",
+    "createdAt": "2026-11-10T15:53:45.991187"
+  }
+}</pre></section></div></article>
+<article id="wrong-password"><h2>틀린 비밀번호 로그인 <b>HTTP 401</b></h2>
+  <p>POST http://127.0.0.1:18087/auth/login</p><p>Authorization 헤더 없음</p>
+  <div><section><h3>요청</h3><pre>{
+  "email": "week7-a-1794293625635@example.com",
+  "password": "[REDACTED]"
+}</pre></section>
+  <section><h3>실제 응답</h3><pre>{
+  "isSuccess": false,
+  "code": "AUTH401_1",
+  "message": "이메일 또는 비밀번호가 올바르지 않습니다.",
+  "result": null
+}</pre></section></div></article>
+<article id="unknown-email"><h2>없는 이메일 로그인 <b>HTTP 401</b></h2>
+  <p>POST http://127.0.0.1:18087/auth/login</p><p>Authorization 헤더 없음</p>
+  <div><section><h3>요청</h3><pre>{
+  "email": "unknown-1794293625635@example.com",
+  "password": "[REDACTED]"
+}</pre></section>
+  <section><h3>실제 응답</h3><pre>{
+  "isSuccess": false,
+  "code": "AUTH401_1",
+  "message": "이메일 또는 비밀번호가 올바르지 않습니다.",
+  "result": null
+}</pre></section></div></article>
+<article id="token-malformed"><h2>잘못된 토큰 차단 <b>HTTP 401</b></h2>
+  <p>GET http://127.0.0.1:18087/members/me</p><p>Bearer [malformedToken REDACTED]</p>
+  <div><section><h3>요청</h3><pre>null</pre></section>
+  <section><h3>실제 응답</h3><pre>{
+  "isSuccess": false,
+  "code": "AUTH401_3",
+  "message": "유효하지 않은 토큰입니다.",
+  "result": null
+}</pre></section></div></article></html>

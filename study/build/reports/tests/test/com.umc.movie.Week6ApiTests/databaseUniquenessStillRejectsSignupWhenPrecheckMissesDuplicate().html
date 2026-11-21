@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - databaseUniquenessStillRejectsSignupWhenPrecheckMissesDuplicate()</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<div class="breadcrumbs">
+<a class="breadcrumb" href="../index.html">all</a> &gt; 
+<a class="breadcrumb" href="index.html">com.umc.movie.Week6ApiTests</a> &gt; 
+<span class="breadcrumb">databaseUniquenessStillRejectsSignupWhenPrecheckMissesDuplicate()</span>
+</div>
+<div class="tab-container">
+<ul class="tabLinks">
+<li>
+<a class="successGroup" href="#">Gradle Test Run :test</a>
+</li>
+</ul>
+<div class="tab">
+<h2>Gradle Test Run :test</h2>
+<h1>databaseUniquenessStillRejectsSignupWhenPrecheckMissesDuplicate()</h1>
+<div class="tab-container">
+<ul class="tabLinks">
+<li>
+<a class="" href="#">summary</a>
+</li>
+<li>
+<a class="" href="#">standard output</a>
+</li>
+</ul>
+<div class="tab">
+<h2>summary</h2>
+<div>
+<div class="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox">
+<div class="counter">1</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox">
+<div class="counter">0</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox">
+<div class="counter">0</div>
+<p>skipped</p>
+</div>
+</td>
+<td>
+<div class="infoBox duration">
+<div class="counter">0.056s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox success successRate">
+<div class="percent">100%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="tab">
+<h2>standard output</h2>
+<span class="code">
+<pre id="root-0-test-stdout-databaseUniquenessStillRejectsSignupWhenPrecheckMissesDuplicate()">2026-11-10T15:51:00.079+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#signUp(SignUpRequest)
+2026-11-10T15:51:00.079+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read &quot;application/json;charset=UTF-8&quot; to [SignUpRequest[email=noco@umc.com, password=Umc!1234, nickname=경쟁요청]]
+2026-11-10T15:51:00.080+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.nickname=? fetch first ? rows only
+2026-11-10T15:51:00.126+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : insert into member (email,nickname,password,member_id) values (?,?,?,default)
+2026-11-10T15:51:00.130+09:00  WARN 2920 --- [study] [    Test worker] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 23505, SQLState: 23505
+2026-11-10T15:51:00.130+09:00  WARN 2920 --- [study] [    Test worker] org.hibernate.orm.jdbc.error             : Unique index or primary key violation: &quot;public.CONSTRAINT_BF INDEX public.CONSTRAINT_INDEX_B ON public.member(email NULLS FIRST) VALUES ( /* 1 */ 'noco@umc.com' )&quot;; SQL statement:
+insert into member (email,nickname,password,member_id) values (?,?,?,default) [23505-240]
+2026-11-10T15:51:00.131+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleDataIntegrity(DataIntegrityViolationException)
+2026-11-10T15:51:00.131+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:51:00.131+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=COMMON4091, message=데이터베이스 제약 조건을 위반했습니다. 중복 데이터 또는 참조 대상을 확인해주세요. (truncated)...]
+2026-11-10T15:51:00.132+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [org.springframework.dao.DataIntegrityViolationException: could not execute statement [Unique index or primary key violation: &quot;public.CONSTRAINT_BF INDEX public.CONSTRAINT_INDEX_B ON public.member(email NULLS FIRST) VALUES ( /* 1 */ 'noco@umc.com' )&quot;; SQL statement:&lt;EOL&gt;insert into member (email,nickname,password,member_id) values (?,?,?,default) [23505-240]] [insert into member (email,nickname,password,member_id) values (?,?,?,default)]; SQL [insert into member (email,nickname,password,member_id) values (?,?,?,default)]; constraint [public.CONSTRAINT_BF INDEX public.CONSTRAINT_INDEX_B]]
+2026-11-10T15:51:00.132+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.jdbc.core.JdbcTemplate               : Executing SQL query [SELECT COUNT(*) FROM member WHERE email='noco@umc.com']
+</pre>
+<button class="clipboard-copy-btn" aria-label="Copy to clipboard" data-copy-element-id="root-0-test-stdout-databaseUniquenessStillRejectsSignupWhenPrecheckMissesDuplicate()">Copy</button>
+</span>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="https://www.gradle.org">Gradle 9.7.1</a> at 2026. 11. 10. 오후 3:51:00</p>
+</div>
+</div>
+</body>
+</html>

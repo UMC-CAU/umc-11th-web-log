@@ -1,0 +1,365 @@
+{
+  "capturedAt": "2026-11-10T06:53:46.436Z",
+  "environment": "Spring Boot demo / H2",
+  "note": "실제 HTTP 응답. 토큰·비밀번호는 저장하지 않음. Postman 화면 캡처 아님.",
+  "records": [
+    {
+      "id": "signup-a",
+      "label": "A 회원가입",
+      "method": "POST",
+      "url": "http://127.0.0.1:18087/members",
+      "request": {
+        "email": "week7-a-1794293625635@example.com",
+        "password": "[REDACTED]",
+        "nickname": "회원A3625635"
+      },
+      "authorization": null,
+      "status": 201,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON201",
+        "message": "회원가입에 성공했습니다.",
+        "result": {
+          "memberId": 3,
+          "email": "week7-a-1794293625635@example.com",
+          "nickname": "회원A3625635"
+        }
+      }
+    },
+    {
+      "id": "signup-b",
+      "label": "B 회원가입",
+      "method": "POST",
+      "url": "http://127.0.0.1:18087/members",
+      "request": {
+        "email": "week7-b-1794293625635@example.com",
+        "password": "[REDACTED]",
+        "nickname": "회원B3625635"
+      },
+      "authorization": null,
+      "status": 201,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON201",
+        "message": "회원가입에 성공했습니다.",
+        "result": {
+          "memberId": 4,
+          "email": "week7-b-1794293625635@example.com",
+          "nickname": "회원B3625635"
+        }
+      }
+    },
+    {
+      "id": "login-a",
+      "label": "A 로그인 성공",
+      "method": "POST",
+      "url": "http://127.0.0.1:18087/auth/login",
+      "request": {
+        "email": "week7-a-1794293625635@example.com",
+        "password": "[REDACTED]"
+      },
+      "authorization": null,
+      "status": 200,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON200",
+        "message": "로그인에 성공했습니다.",
+        "result": {
+          "nickname": "회원A3625635",
+          "accessToken": "[REDACTED]"
+        }
+      }
+    },
+    {
+      "id": "login-b",
+      "label": "B 로그인 성공",
+      "method": "POST",
+      "url": "http://127.0.0.1:18087/auth/login",
+      "request": {
+        "email": "week7-b-1794293625635@example.com",
+        "password": "[REDACTED]"
+      },
+      "authorization": null,
+      "status": 200,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON200",
+        "message": "로그인에 성공했습니다.",
+        "result": {
+          "nickname": "회원B3625635",
+          "accessToken": "[REDACTED]"
+        }
+      }
+    },
+    {
+      "id": "rating-create",
+      "label": "A 평점 등록 성공",
+      "method": "POST",
+      "url": "http://127.0.0.1:18087/ratings",
+      "request": {
+        "movieId": 550,
+        "score": 5,
+        "comment": "내가 작성한 평점"
+      },
+      "authorization": "Bearer [tokenA REDACTED]",
+      "status": 201,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON201",
+        "message": "평점 등록에 성공했습니다.",
+        "result": {
+          "ratingId": 4,
+          "movieId": 550,
+          "score": 5,
+          "comment": "내가 작성한 평점",
+          "createdAt": "2026-11-10T15:53:46.273599",
+          "updatedAt": "2026-11-10T15:53:46.273599"
+        }
+      }
+    },
+    {
+      "id": "rating-duplicate",
+      "label": "동일 영화 중복 평점",
+      "method": "POST",
+      "url": "http://127.0.0.1:18087/ratings",
+      "request": {
+        "movieId": 550,
+        "score": 4
+      },
+      "authorization": "Bearer [tokenA REDACTED]",
+      "status": 409,
+      "response": {
+        "isSuccess": false,
+        "code": "RATING409_1",
+        "message": "이미 이 영화에 평점을 남기셨습니다.",
+        "result": null
+      }
+    },
+    {
+      "id": "rating-update",
+      "label": "A 본인 평점 수정",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:18087/ratings/4",
+      "request": {
+        "score": 3,
+        "comment": "본인이 수정한 평점"
+      },
+      "authorization": "Bearer [tokenA REDACTED]",
+      "status": 200,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON200",
+        "message": "평점 수정에 성공했습니다.",
+        "result": {
+          "ratingId": 4,
+          "movieId": 550,
+          "score": 3,
+          "comment": "본인이 수정한 평점",
+          "createdAt": "2026-11-10T15:53:46.273599",
+          "updatedAt": "2026-11-10T15:53:46.3000535"
+        }
+      }
+    },
+    {
+      "id": "rating-forbidden",
+      "label": "B가 A 평점 수정 시도",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:18087/ratings/4",
+      "request": {
+        "score": 1
+      },
+      "authorization": "Bearer [tokenB REDACTED]",
+      "status": 403,
+      "response": {
+        "isSuccess": false,
+        "code": "RATING403_1",
+        "message": "본인이 작성한 평점만 수정하거나 삭제할 수 있습니다.",
+        "result": null
+      }
+    },
+    {
+      "id": "token-missing",
+      "label": "토큰 없이 내 정보 조회",
+      "method": "GET",
+      "url": "http://127.0.0.1:18087/members/me",
+      "request": null,
+      "authorization": null,
+      "status": 401,
+      "response": {
+        "isSuccess": false,
+        "code": "AUTH401_2",
+        "message": "로그인이 필요한 요청입니다.",
+        "result": null
+      }
+    },
+    {
+      "id": "rating-missing",
+      "label": "존재하지 않는 평점 삭제",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18087/ratings/999999999",
+      "request": null,
+      "authorization": "Bearer [tokenA REDACTED]",
+      "status": 404,
+      "response": {
+        "isSuccess": false,
+        "code": "RATING404_1",
+        "message": "해당 평점을 찾을 수 없습니다.",
+        "result": null
+      }
+    },
+    {
+      "id": "rating-delete",
+      "label": "A 본인 평점 삭제",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18087/ratings/4",
+      "request": null,
+      "authorization": "Bearer [tokenA REDACTED]",
+      "status": 200,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON200",
+        "message": "평점을 삭제했습니다.",
+        "result": null
+      }
+    },
+    {
+      "id": "rating-list",
+      "label": "삭제 후 공개 평점 목록",
+      "method": "GET",
+      "url": "http://127.0.0.1:18087/members/3/ratings",
+      "request": null,
+      "authorization": null,
+      "status": 200,
+      "response": []
+    },
+    {
+      "id": "profile-get",
+      "label": "토큰으로 내 정보 조회",
+      "method": "GET",
+      "url": "http://127.0.0.1:18087/members/me",
+      "request": null,
+      "authorization": "Bearer [tokenA REDACTED]",
+      "status": 200,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON200",
+        "message": "회원 정보를 조회했습니다.",
+        "result": {
+          "email": "week7-a-1794293625635@example.com",
+          "nickname": "회원A3625635",
+          "createdAt": "2026-11-10T15:53:45.991187"
+        }
+      }
+    },
+    {
+      "id": "profile-same",
+      "label": "본인 닉네임 유지 허용",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:18087/members/me",
+      "request": {
+        "nickname": "회원A3625635"
+      },
+      "authorization": "Bearer [tokenA REDACTED]",
+      "status": 200,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON200",
+        "message": "회원 정보를 수정했습니다.",
+        "result": {
+          "email": "week7-a-1794293625635@example.com",
+          "nickname": "회원A3625635",
+          "createdAt": "2026-11-10T15:53:45.991187"
+        }
+      }
+    },
+    {
+      "id": "profile-conflict",
+      "label": "다른 회원의 닉네임 사용 차단",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:18087/members/me",
+      "request": {
+        "nickname": "회원B3625635"
+      },
+      "authorization": "Bearer [tokenA REDACTED]",
+      "status": 409,
+      "response": {
+        "isSuccess": false,
+        "code": "MEMBER409_1",
+        "message": "이미 사용 중인 닉네임입니다.",
+        "result": null
+      }
+    },
+    {
+      "id": "profile-update",
+      "label": "내 닉네임 수정",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:18087/members/me",
+      "request": {
+        "nickname": "수정3625635"
+      },
+      "authorization": "Bearer [tokenA REDACTED]",
+      "status": 200,
+      "response": {
+        "isSuccess": true,
+        "code": "COMMON200",
+        "message": "회원 정보를 수정했습니다.",
+        "result": {
+          "email": "week7-a-1794293625635@example.com",
+          "nickname": "수정3625635",
+          "createdAt": "2026-11-10T15:53:45.991187"
+        }
+      }
+    },
+    {
+      "id": "wrong-password",
+      "label": "틀린 비밀번호 로그인",
+      "method": "POST",
+      "url": "http://127.0.0.1:18087/auth/login",
+      "request": {
+        "email": "week7-a-1794293625635@example.com",
+        "password": "[REDACTED]"
+      },
+      "authorization": null,
+      "status": 401,
+      "response": {
+        "isSuccess": false,
+        "code": "AUTH401_1",
+        "message": "이메일 또는 비밀번호가 올바르지 않습니다.",
+        "result": null
+      }
+    },
+    {
+      "id": "unknown-email",
+      "label": "없는 이메일 로그인",
+      "method": "POST",
+      "url": "http://127.0.0.1:18087/auth/login",
+      "request": {
+        "email": "unknown-1794293625635@example.com",
+        "password": "[REDACTED]"
+      },
+      "authorization": null,
+      "status": 401,
+      "response": {
+        "isSuccess": false,
+        "code": "AUTH401_1",
+        "message": "이메일 또는 비밀번호가 올바르지 않습니다.",
+        "result": null
+      }
+    },
+    {
+      "id": "token-malformed",
+      "label": "잘못된 토큰 차단",
+      "method": "GET",
+      "url": "http://127.0.0.1:18087/members/me",
+      "request": null,
+      "authorization": "Bearer [malformedToken REDACTED]",
+      "status": 401,
+      "response": {
+        "isSuccess": false,
+        "code": "AUTH401_3",
+        "message": "유효하지 않은 토큰입니다.",
+        "result": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,1033 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.umc.movie.Week7ApiTests" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-11-10T06:50:54.091Z" hostname="DESKTOP-IDJF5H3" time="3.992">
+  <properties/>
+  <testcase name="loginValidatesPresenceButDoesNotReapplySignupPasswordRules()" classname="com.umc.movie.Week7ApiTests" time="0.649"/>
+  <testcase name="profileUsesTokenIdentityAndAllowsOwnNicknameButRejectsOthers()" classname="com.umc.movie.Week7ApiTests" time="0.256"/>
+  <testcase name="requiredTwoMemberScenario()" classname="com.umc.movie.Week7ApiTests" time="0.267"/>
+  <testcase name="validTokenForMissingMemberReturns404()" classname="com.umc.movie.Week7ApiTests" time="0.007"/>
+  <testcase name="everyProtectedOperationRequiresAToken()" classname="com.umc.movie.Week7ApiTests" time="0.008"/>
+  <testcase name="malformedTamperedAndForeignTokensAreRejected()" classname="com.umc.movie.Week7ApiTests" time="0.007"/>
+  <testcase name="invalidClaimsAreRejectedInsteadOfCausingAServerError()" classname="com.umc.movie.Week7ApiTests" time="0.01"/>
+  <testcase name="corsAllowsAuthorizationPreflightsOnAllNewEndpoints()" classname="com.umc.movie.Week7ApiTests" time="0.013"/>
+  <testcase name="tokenHasVerifiedIdentityAndOneHourExpiration()" classname="com.umc.movie.Week7ApiTests" time="0.103"/>
+  <testcase name="unknownEmailAndWrongPasswordReturnTheSameFailure()" classname="com.umc.movie.Week7ApiTests" time="0.105"/>
+  <testcase name="oldMemberIdWriteRoutesCannotBeUsedToImpersonateSomeone()" classname="com.umc.movie.Week7ApiTests" time="0.004"/>
+  <testcase name="expiredTokenHasItsOwnErrorCodeWithoutWaiting()" classname="com.umc.movie.Week7ApiTests" time="0.004"/>
+  <system-out><![CDATA[15:50:54.186 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.umc.movie.Week7ApiTests]: Week7ApiTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:50:54.246 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.umc.movie.StudyApplication for test class com.umc.movie.Week7ApiTests
+15:50:54.288 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.umc.movie.Week7ApiTests]: Week7ApiTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:50:54.288 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.umc.movie.JwtTestSupport]: JwtTestSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:50:54.291 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.umc.movie.StudyApplication for test class com.umc.movie.Week7ApiTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-11-10T15:50:54.493+09:00  INFO 2920 --- [study] [    Test worker] com.umc.movie.Week7ApiTests              : Starting Week7ApiTests using Java 21.0.11 with PID 2920 (started by USER in D:\2학년\umc\5주차\umc-11th-web-log\study)
+2026-11-10T15:50:54.494+09:00  INFO 2920 --- [study] [    Test worker] com.umc.movie.Week7ApiTests              : The following 1 profile is active: "demo"
+2026-11-10T15:50:54.494+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.boot.SpringApplication               : Loading source class com.umc.movie.StudyApplication
+2026-11-10T15:50:54.503+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.c.s.GenericWebApplicationContext   : Refreshing org.springframework.web.context.support.GenericWebApplicationContext@6dd1f638
+2026-11-10T15:50:54.810+09:00  INFO 2920 --- [study] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-10T15:50:54.823+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.b.a.AutoConfigurationPackages        : @EnableAutoConfiguration was declared on a class in the package 'com.umc.movie'. Automatic @Repository and @Entity scanning is enabled.
+2026-11-10T15:50:54.843+09:00  INFO 2920 --- [study] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 26 ms. Found 4 JPA repository interfaces.
+2026-11-10T15:50:55.073+09:00  INFO 2920 --- [study] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-10T15:50:55.187+09:00  INFO 2920 --- [study] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:week7 user=SA
+2026-11-10T15:50:55.188+09:00  INFO 2920 --- [study] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-10T15:50:55.278+09:00  INFO 2920 --- [study] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-10T15:50:55.338+09:00  INFO 2920 --- [study] [    Test worker] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-10T15:50:55.561+09:00  INFO 2920 --- [study] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-10T15:50:55.598+09:00  INFO 2920 --- [study] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:week7]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: week7/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-10T15:50:56.093+09:00  INFO 2920 --- [study] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-10T15:50:56.112+09:00  INFO 2920 --- [study] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-10T15:50:56.160+09:00  INFO 2920 --- [study] [    Test worker] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-10T15:50:56.445+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : 15 mappings in 'requestMappingHandlerMapping'
+2026-11-10T15:50:56.466+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2026-11-10T15:50:56.480+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 2 RequestBodyAdvice, 1 ResponseBodyAdvice
+2026-11-10T15:50:56.507+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 2 @ExceptionHandler, 1 ResponseBodyAdvice
+2026-11-10T15:50:56.603+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.b.w.s.ServletContextInitializerBeans : Mapping filters: characterEncodingFilter urls=[/*] order=-2147483648, formContentFilter urls=[/*] order=-9900, requestContextFilter urls=[/*] order=-105
+2026-11-10T15:50:56.603+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.b.w.s.ServletContextInitializerBeans : Mapping servlets: 
+2026-11-10T15:50:56.609+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.b.s.f.OrderedCharacterEncodingFilter : Filter 'characterEncodingFilter' configured for use
+2026-11-10T15:50:56.609+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.b.s.filter.OrderedFormContentFilter  : Filter 'formContentFilter' configured for use
+2026-11-10T15:50:56.609+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.b.s.f.OrderedRequestContextFilter    : Filter 'requestContextFilter' configured for use
+2026-11-10T15:50:56.609+09:00  INFO 2920 --- [study] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-10T15:50:56.609+09:00  INFO 2920 --- [study] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-10T15:50:56.611+09:00  INFO 2920 --- [study] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-10T15:50:56.625+09:00 DEBUG 2920 --- [study] [    Test worker] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+
+============================
+CONDITIONS EVALUATION REPORT
+============================
+
+
+Positive matches:
+-----------------
+
+   AopAutoConfiguration matched:
+      - @ConditionalOnBooleanProperty (spring.aop.auto=true) matched (OnPropertyCondition)
+
+   AopAutoConfiguration.AspectJAutoProxyingConfiguration matched:
+      - @ConditionalOnClass found required class 'org.aspectj.weaver.Advice' (OnClassCondition)
+
+   AopAutoConfiguration.AspectJAutoProxyingConfiguration.CglibAutoProxyConfiguration matched:
+      - @ConditionalOnBooleanProperty (spring.aop.proxy-target-class=true) matched (OnPropertyCondition)
+
+   ApplicationAvailabilityAutoConfiguration#applicationAvailability matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.availability.ApplicationAvailability; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataJpaRepositoriesAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.data.jpa.repository.JpaRepository' (OnClassCondition)
+      - @ConditionalOnBooleanProperty (spring.data.jpa.repositories.enabled=true) matched (OnPropertyCondition)
+      - @ConditionalOnBean (types: javax.sql.DataSource; SearchStrategy: all) found bean 'dataSource'; @ConditionalOnMissingBean (types: org.springframework.data.jpa.repository.support.JpaRepositoryFactoryBean,org.springframework.data.jpa.repository.config.JpaRepositoryConfigExtension; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataSourceAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'javax.sql.DataSource', 'org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType' (OnClassCondition)
+      - @ConditionalOnMissingBean (types: io.r2dbc.spi.ConnectionFactory; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataSourceAutoConfiguration.PooledDataSourceConfiguration matched:
+      - AnyNestedCondition 1 matched 1 did not; NestedCondition on DataSourceAutoConfiguration.PooledDataSourceCondition.PooledDataSourceAvailable PooledDataSource found supported DataSource; NestedCondition on DataSourceAutoConfiguration.PooledDataSourceCondition.ExplicitType @ConditionalOnProperty (spring.datasource.type) did not find property 'spring.datasource.type' (DataSourceAutoConfiguration.PooledDataSourceCondition)
+      - @ConditionalOnMissingBean (types: javax.sql.DataSource,javax.sql.XADataSource; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataSourceAutoConfiguration.PooledDataSourceConfiguration#jdbcConnectionDetails matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.jdbc.autoconfigure.JdbcConnectionDetails; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataSourceConfiguration.Hikari matched:
+      - @ConditionalOnClass found required class 'com.zaxxer.hikari.HikariDataSource' (OnClassCondition)
+      - @ConditionalOnProperty (spring.datasource.type=com.zaxxer.hikari.HikariDataSource) matched (OnPropertyCondition)
+      - @ConditionalOnMissingBean (types: javax.sql.DataSource; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataSourceInitializationAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.jdbc.datasource.init.DatabasePopulator' (OnClassCondition)
+      - SQL InitializationDatabase Initialization spring.sql.init.mode is ALWAYS (OnSqlInitializationCondition)
+      - @ConditionalOnSingleCandidate (types: javax.sql.DataSource; SearchStrategy: all) found a single bean 'dataSource'; @ConditionalOnMissingBean (types: org.springframework.boot.sql.autoconfigure.init.ApplicationScriptDatabaseInitializer; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataSourcePoolMetadataProvidersConfiguration.HikariPoolDataSourceMetadataProviderConfiguration matched:
+      - @ConditionalOnClass found required class 'com.zaxxer.hikari.HikariDataSource' (OnClassCondition)
+
+   DataSourceTransactionManagerAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'javax.sql.DataSource', 'org.springframework.jdbc.core.JdbcTemplate', 'org.springframework.transaction.TransactionManager' (OnClassCondition)
+
+   DataSourceTransactionManagerAutoConfiguration.JdbcTransactionManagerConfiguration matched:
+      - @ConditionalOnSingleCandidate (types: javax.sql.DataSource; SearchStrategy: all) found a single bean 'dataSource' (OnBeanCondition)
+
+   DataWebAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'org.springframework.data.web.PageableHandlerMethodArgumentResolver', 'org.springframework.web.servlet.config.annotation.WebMvcConfigurer' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+      - @ConditionalOnMissingBean (types: org.springframework.data.web.PageableHandlerMethodArgumentResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataWebAutoConfiguration#pageableCustomizer matched:
+      - @ConditionalOnMissingBean (types: org.springframework.data.web.config.PageableHandlerMethodArgumentResolverCustomizer; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataWebAutoConfiguration#sortCustomizer matched:
+      - @ConditionalOnMissingBean (types: org.springframework.data.web.config.SortHandlerMethodArgumentResolverCustomizer; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataWebAutoConfiguration#springDataWebSettings matched:
+      - @ConditionalOnMissingBean (types: org.springframework.data.web.config.SpringDataWebSettings; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DispatcherServletAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.web.servlet.DispatcherServlet' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+
+   DispatcherServletAutoConfiguration.DispatcherServletConfiguration matched:
+      - @ConditionalOnClass found required class 'jakarta.servlet.ServletRegistration' (OnClassCondition)
+      - Default DispatcherServlet did not find dispatcher servlet beans (DispatcherServletAutoConfiguration.DefaultDispatcherServletCondition)
+
+   DispatcherServletAutoConfiguration.DispatcherServletRegistrationConfiguration matched:
+      - @ConditionalOnClass found required class 'jakarta.servlet.ServletRegistration' (OnClassCondition)
+      - DispatcherServlet Registration did not find servlet registration bean (DispatcherServletAutoConfiguration.DispatcherServletRegistrationCondition)
+
+   DispatcherServletAutoConfiguration.DispatcherServletRegistrationConfiguration#dispatcherServletRegistration matched:
+      - @ConditionalOnBean (names: dispatcherServlet types: org.springframework.web.servlet.DispatcherServlet; SearchStrategy: all) found bean 'dispatcherServlet' (OnBeanCondition)
+
+   ErrorMvcAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'jakarta.servlet.Servlet', 'org.springframework.web.servlet.DispatcherServlet' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+
+   ErrorMvcAutoConfiguration#basicErrorController matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.webmvc.error.ErrorController; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   ErrorMvcAutoConfiguration#errorAttributes matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.webmvc.error.ErrorAttributes; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   ErrorMvcAutoConfiguration.DefaultErrorViewResolverConfiguration#conventionErrorViewResolver matched:
+      - @ConditionalOnBean (types: org.springframework.web.servlet.DispatcherServlet; SearchStrategy: all) found bean 'dispatcherServlet'; @ConditionalOnMissingBean (types: org.springframework.boot.webmvc.autoconfigure.error.ErrorViewResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   ErrorMvcAutoConfiguration.WhitelabelErrorViewConfiguration matched:
+      - @ConditionalOnBooleanProperty (spring.web.error.whitelabel.enabled=true) matched (OnPropertyCondition)
+      - ErrorTemplate Missing did not find error template view (ErrorMvcAutoConfiguration.ErrorTemplateMissingCondition)
+
+   ErrorMvcAutoConfiguration.WhitelabelErrorViewConfiguration#beanNameViewResolver matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.servlet.view.BeanNameViewResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   ErrorMvcAutoConfiguration.WhitelabelErrorViewConfiguration#defaultErrorView matched:
+      - @ConditionalOnMissingBean (names: error; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   HibernateJpaAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean', 'jakarta.persistence.EntityManager', 'org.hibernate.engine.spi.SessionImplementor' (OnClassCondition)
+
+   HibernateJpaConfiguration matched:
+      - @ConditionalOnSingleCandidate (types: javax.sql.DataSource; SearchStrategy: all) found a single bean 'dataSource' (OnBeanCondition)
+
+   HttpEncodingAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.web.filter.CharacterEncodingFilter' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+      - @ConditionalOnBooleanProperty (spring.servlet.encoding.enabled=true) matched (OnPropertyCondition)
+
+   HttpEncodingAutoConfiguration#characterEncodingFilter matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.filter.CharacterEncodingFilter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   HttpMessageConvertersAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.http.converter.HttpMessageConverter' (OnClassCondition)
+      - NoneNestedConditions 0 matched 1 did not; NestedCondition on HttpMessageConvertersAutoConfiguration.NotReactiveWebApplicationCondition.ReactiveWebApplication did not find reactive web application classes (HttpMessageConvertersAutoConfiguration.NotReactiveWebApplicationCondition)
+
+   HttpMessageConvertersAutoConfiguration.StringHttpMessageConverterConfiguration#stringHttpMessageConvertersCustomizer matched:
+      - @ConditionalOnMissingBean (types: org.springframework.http.converter.StringHttpMessageConverter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JacksonAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'tools.jackson.databind.json.JsonMapper' (OnClassCondition)
+
+   JacksonAutoConfiguration#jacksonJsonMapper matched:
+      - @ConditionalOnMissingBean (types: tools.jackson.databind.json.JsonMapper; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JacksonAutoConfiguration#jsonFactory matched:
+      - @ConditionalOnMissingBean (types: tools.jackson.core.json.JsonFactory; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JacksonAutoConfiguration#jsonMapperBuilder matched:
+      - @ConditionalOnMissingBean (types: tools.jackson.databind.json.JsonMapper$Builder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JacksonAutoConfiguration.JsonProblemDetailsConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.http.ProblemDetail' (OnClassCondition)
+
+   JacksonHttpMessageConvertersConfiguration.JacksonJsonHttpMessageConverterConfiguration matched:
+      - @ConditionalOnClass found required class 'tools.jackson.databind.json.JsonMapper' (OnClassCondition)
+      - @ConditionalOnProperty (spring.http.converters.preferred-json-mapper=jackson) matched (OnPropertyCondition)
+      - @ConditionalOnBean (types: tools.jackson.databind.json.JsonMapper; SearchStrategy: all) found bean 'jacksonJsonMapper' (OnBeanCondition)
+
+   JacksonHttpMessageConvertersConfiguration.JacksonJsonHttpMessageConverterConfiguration#jacksonJsonHttpMessageConvertersCustomizer matched:
+      - @ConditionalOnMissingBean (types: org.springframework.http.converter.json.JacksonJsonHttpMessageConverter ignored: org.springframework.hateoas.server.mvc.TypeConstrainedJacksonJsonHttpMessageConverter,org.springframework.data.rest.webmvc.alps.AlpsJacksonJsonHttpMessageConverter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JdbcClientAutoConfiguration matched:
+      - @ConditionalOnSingleCandidate (types: org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate; SearchStrategy: all) found a single bean 'namedParameterJdbcTemplate'; @ConditionalOnMissingBean (types: org.springframework.jdbc.core.simple.JdbcClient; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JdbcTemplateAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'javax.sql.DataSource', 'org.springframework.jdbc.core.JdbcTemplate' (OnClassCondition)
+      - @ConditionalOnSingleCandidate (types: javax.sql.DataSource; SearchStrategy: all) found a single bean 'dataSource' (OnBeanCondition)
+
+   JdbcTemplateConfiguration matched:
+      - @ConditionalOnMissingBean (types: org.springframework.jdbc.core.JdbcOperations; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaBaseConfiguration#entityManagerFactory matched:
+      - @ConditionalOnMissingBean (types: org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean,jakarta.persistence.EntityManagerFactory; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaBaseConfiguration#entityManagerFactoryBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.jpa.EntityManagerFactoryBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaBaseConfiguration#jpaVendorAdapter matched:
+      - @ConditionalOnMissingBean (types: org.springframework.orm.jpa.JpaVendorAdapter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaBaseConfiguration#transactionManager matched:
+      - @ConditionalOnMissingBean (types: org.springframework.transaction.TransactionManager; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaBaseConfiguration.PersistenceManagedTypesConfiguration matched:
+      - @ConditionalOnMissingBean (types: org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean,jakarta.persistence.EntityManagerFactory; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaBaseConfiguration.PersistenceManagedTypesConfiguration#persistenceManagedTypes matched:
+      - @ConditionalOnMissingBean (types: org.springframework.orm.jpa.persistenceunit.PersistenceManagedTypes; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JtaAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'jakarta.transaction.Transaction' (OnClassCondition)
+      - @ConditionalOnBooleanProperty (spring.jta.enabled=true) matched (OnPropertyCondition)
+
+   LifecycleAutoConfiguration#defaultLifecycleProcessor matched:
+      - @ConditionalOnMissingBean (names: lifecycleProcessor; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   MockMvcAutoConfiguration matched:
+      - found 'session' scope (OnWebApplicationCondition)
+
+   MockMvcConfiguration#mockMvc matched:
+      - @ConditionalOnMissingBean (types: org.springframework.test.web.servlet.MockMvc; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   MockMvcConfiguration#mockMvcBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.test.web.servlet.MockMvcBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   MockMvcTesterConfiguration matched:
+      - @ConditionalOnClass found required class 'org.assertj.core.api.Assert' (OnClassCondition)
+
+   MockMvcTesterConfiguration#mockMvcTester matched:
+      - @ConditionalOnMissingBean (types: org.springframework.test.web.servlet.assertj.MockMvcTester; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   MultipartAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'jakarta.servlet.Servlet', 'org.springframework.web.multipart.support.StandardServletMultipartResolver', 'jakarta.servlet.MultipartConfigElement' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+      - @ConditionalOnBooleanProperty (spring.servlet.multipart.enabled=true) matched (OnPropertyCondition)
+
+   MultipartAutoConfiguration#multipartConfigElement matched:
+      - @ConditionalOnMissingBean (types: jakarta.servlet.MultipartConfigElement; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   MultipartAutoConfiguration#multipartResolver matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.multipart.MultipartResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   NamedParameterJdbcTemplateConfiguration matched:
+      - @ConditionalOnSingleCandidate (types: org.springframework.jdbc.core.JdbcTemplate; SearchStrategy: all) found a single bean 'jdbcTemplate'; @ConditionalOnMissingBean (types: org.springframework.jdbc.core.namedparam.NamedParameterJdbcOperations; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   PersistenceExceptionTranslationAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.dao.annotation.PersistenceExceptionTranslationPostProcessor' (OnClassCondition)
+
+   PersistenceExceptionTranslationAutoConfiguration#persistenceExceptionTranslationPostProcessor matched:
+      - @ConditionalOnBooleanProperty (spring.persistence.exceptiontranslation.enabled=true) matched (OnPropertyCondition)
+      - @ConditionalOnMissingBean (types: org.springframework.dao.annotation.PersistenceExceptionTranslationPostProcessor; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   PropertyPlaceholderAutoConfiguration#propertySourcesPlaceholderConfigurer matched:
+      - @ConditionalOnMissingBean (types: org.springframework.context.support.PropertySourcesPlaceholderConfigurer; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   SslAutoConfiguration#sslBundleRegistry matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.ssl.SslBundleRegistry,org.springframework.boot.ssl.SslBundles; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TaskExecutionAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor' (OnClassCondition)
+
+   TaskExecutorConfigurations.AsyncConfigurerConfiguration matched:
+      - @ConditionalOnMissingBean (types: org.springframework.scheduling.annotation.AsyncConfigurer; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TaskExecutorConfigurations.SimpleAsyncTaskExecutorBuilderConfiguration#simpleAsyncTaskExecutorBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.task.SimpleAsyncTaskExecutorBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+      - @ConditionalOnThreading found PLATFORM (OnThreadingCondition)
+
+   TaskExecutorConfigurations.TaskExecutorConfiguration matched:
+      - AnyNestedCondition 1 matched 1 did not; NestedCondition on TaskExecutorConfigurations.OnExecutorCondition.ModelCondition @ConditionalOnProperty (spring.task.execution.mode=force) did not find property 'spring.task.execution.mode'; NestedCondition on TaskExecutorConfigurations.OnExecutorCondition.ExecutorBeanCondition @ConditionalOnMissingBean (types: java.util.concurrent.Executor; SearchStrategy: all) did not find any beans (TaskExecutorConfigurations.OnExecutorCondition)
+
+   TaskExecutorConfigurations.TaskExecutorConfiguration#applicationTaskExecutor matched:
+      - @ConditionalOnThreading found PLATFORM (OnThreadingCondition)
+
+   TaskExecutorConfigurations.ThreadPoolTaskExecutorBuilderConfiguration#threadPoolTaskExecutorBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.task.ThreadPoolTaskExecutorBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TaskSchedulingAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler' (OnClassCondition)
+
+   TaskSchedulingConfigurations.SimpleAsyncTaskSchedulerBuilderConfiguration#simpleAsyncTaskSchedulerBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.task.SimpleAsyncTaskSchedulerBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+      - @ConditionalOnThreading found PLATFORM (OnThreadingCondition)
+
+   TaskSchedulingConfigurations.ThreadPoolTaskSchedulerBuilderConfiguration#threadPoolTaskSchedulerBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.task.ThreadPoolTaskSchedulerBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TomcatServletWebServerAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'jakarta.servlet.ServletRequest', 'org.apache.catalina.startup.Tomcat', 'org.apache.coyote.UpgradeProtocol', 'org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+
+   TomcatServletWebServerAutoConfiguration#tomcatServletWebServerFactory matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.web.server.servlet.ServletWebServerFactory; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   TransactionAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.transaction.PlatformTransactionManager' (OnClassCondition)
+
+   TransactionAutoConfiguration.EnableTransactionManagementConfiguration matched:
+      - @ConditionalOnBean (types: org.springframework.transaction.TransactionManager; SearchStrategy: all) found bean 'transactionManager'; @ConditionalOnMissingBean (types: org.springframework.transaction.annotation.AbstractTransactionManagementConfiguration; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TransactionAutoConfiguration.EnableTransactionManagementConfiguration.CglibAutoProxyConfiguration matched:
+      - @ConditionalOnBooleanProperty (spring.aop.proxy-target-class=true) matched (OnPropertyCondition)
+
+   TransactionAutoConfiguration.TransactionTemplateConfiguration matched:
+      - @ConditionalOnSingleCandidate (types: org.springframework.transaction.PlatformTransactionManager; SearchStrategy: all) found a single bean 'transactionManager' (OnBeanCondition)
+
+   TransactionAutoConfiguration.TransactionTemplateConfiguration#transactionTemplate matched:
+      - @ConditionalOnMissingBean (types: org.springframework.transaction.support.TransactionOperations; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TransactionManagerCustomizationAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.transaction.PlatformTransactionManager' (OnClassCondition)
+
+   TransactionManagerCustomizationAutoConfiguration#platformTransactionManagerCustomizers matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.transaction.autoconfigure.TransactionManagerCustomizers; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   ValidationAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'jakarta.validation.executable.ExecutableValidator' (OnClassCondition)
+      - @ConditionalOnResource found location classpath:META-INF/services/jakarta.validation.spi.ValidationProvider (OnResourceCondition)
+
+   ValidationAutoConfiguration#defaultValidator matched:
+      - @ConditionalOnMissingBean (types: jakarta.validation.Validator; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   ValidationAutoConfiguration#methodValidationPostProcessor matched:
+      - @ConditionalOnMissingBean (types: org.springframework.validation.beanvalidation.MethodValidationPostProcessor; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'jakarta.servlet.Servlet', 'org.springframework.web.servlet.DispatcherServlet', 'org.springframework.web.servlet.config.annotation.WebMvcConfigurer' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+      - @ConditionalOnMissingBean (types: org.springframework.web.servlet.config.annotation.WebMvcConfigurationSupport; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration#formContentFilter matched:
+      - @ConditionalOnBooleanProperty (spring.mvc.formcontent.filter.enabled=true) matched (OnPropertyCondition)
+      - @ConditionalOnMissingBean (types: org.springframework.web.filter.FormContentFilter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.EnableWebMvcConfiguration#flashMapManager matched:
+      - @ConditionalOnMissingBean (names: flashMapManager; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.EnableWebMvcConfiguration#localeResolver matched:
+      - @ConditionalOnMissingBean (names: localeResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.EnableWebMvcConfiguration#viewNameTranslator matched:
+      - @ConditionalOnMissingBean (names: viewNameTranslator; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.WebMvcAutoConfigurationAdapter#defaultViewResolver matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.servlet.view.InternalResourceViewResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.WebMvcAutoConfigurationAdapter#requestContextFilter matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.context.request.RequestContextListener,org.springframework.web.filter.RequestContextFilter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.WebMvcAutoConfigurationAdapter#viewResolver matched:
+      - @ConditionalOnBean (types: org.springframework.web.servlet.ViewResolver; SearchStrategy: all) found beans 'defaultViewResolver', 'beanNameViewResolver', 'mvcViewResolver'; @ConditionalOnMissingBean (names: viewResolver types: org.springframework.web.servlet.view.ContentNegotiatingViewResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+
+Negative matches:
+-----------------
+
+   AopAutoConfiguration.AspectJAutoProxyingConfiguration.JdkDynamicAutoProxyConfiguration:
+      Did not match:
+         - @ConditionalOnBooleanProperty (spring.aop.proxy-target-class=false) did not find property 'spring.aop.proxy-target-class' (OnPropertyCondition)
+
+   AopAutoConfiguration.ClassProxyingConfiguration:
+      Did not match:
+         - @ConditionalOnMissingClass found unwanted class 'org.aspectj.weaver.Advice' (OnClassCondition)
+
+   DataJpaRepositoriesAutoConfiguration#entityManagerFactoryBootstrapExecutorCustomizer:
+      Did not match:
+         - @ConditionalOnProperty (spring.data.jpa.repositories.bootstrap-mode=deferred) did not find property 'spring.data.jpa.repositories.bootstrap-mode' (OnPropertyCondition)
+
+   DataRepositoryMetricsAutoConfiguration:
+      Did not match:
+         - @ConditionalOnBean did not find required type 'io.micrometer.core.instrument.MeterRegistry' (OnBeanCondition)
+
+   DataSourceAutoConfiguration.EmbeddedDatabaseConfiguration:
+      Did not match:
+         - EmbeddedDataSource spring.datasource.url is set (DataSourceAutoConfiguration.EmbeddedDatabaseCondition)
+
+   DataSourceCheckpointRestoreConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.crac.Resource' (OnClassCondition)
+
+   DataSourceConfiguration.Dbcp2:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.apache.commons.dbcp2.BasicDataSource' (OnClassCondition)
+
+   DataSourceConfiguration.Generic:
+      Did not match:
+         - @ConditionalOnProperty (spring.datasource.type) did not find property 'spring.datasource.type' (OnPropertyCondition)
+
+   DataSourceConfiguration.OracleUcp:
+      Did not match:
+         - @ConditionalOnClass did not find required classes 'oracle.ucp.jdbc.PoolDataSourceImpl', 'oracle.jdbc.OracleConnection' (OnClassCondition)
+
+   DataSourceConfiguration.Tomcat:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.apache.tomcat.jdbc.pool.DataSource' (OnClassCondition)
+
+   DataSourceHealthContributorAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.boot.health.autoconfigure.contributor.ConditionalOnEnabledHealthIndicator' (OnClassCondition)
+
+   DataSourceJmxConfiguration:
+      Did not match:
+         - @ConditionalOnBooleanProperty (spring.jmx.enabled=true) found different value in property 'spring.jmx.enabled' (OnPropertyCondition)
+
+   DataSourcePoolMetadataProvidersConfiguration.CommonsDbcp2PoolDataSourceMetadataProviderConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.apache.commons.dbcp2.BasicDataSource' (OnClassCondition)
+
+   DataSourcePoolMetadataProvidersConfiguration.OracleUcpPoolDataSourceMetadataProviderConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required classes 'oracle.ucp.jdbc.PoolDataSource', 'oracle.jdbc.OracleConnection' (OnClassCondition)
+
+   DataSourcePoolMetadataProvidersConfiguration.TomcatDataSourcePoolMetadataProviderConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.apache.tomcat.jdbc.pool.DataSource' (OnClassCondition)
+
+   DataSourcePoolMetricsAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'io.micrometer.core.instrument.MeterRegistry' (OnClassCondition)
+
+   DataSourceTransactionManagerAutoConfiguration.JdbcTransactionManagerConfiguration#transactionManager:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.transaction.TransactionManager; SearchStrategy: all) found beans of type 'org.springframework.transaction.TransactionManager' transactionManager (OnBeanCondition)
+
+   DispatcherServletAutoConfiguration.DispatcherServletConfiguration#multipartResolver:
+      Did not match:
+         - @ConditionalOnBean (types: org.springframework.web.multipart.MultipartResolver; SearchStrategy: all) did not find any beans of type org.springframework.web.multipart.MultipartResolver (OnBeanCondition)
+
+   GsonHttpMessageConvertersConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.google.gson.Gson' (OnClassCondition)
+
+   HibernateMetricsAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'io.micrometer.core.instrument.MeterRegistry' (OnClassCondition)
+
+   Jackson2HttpMessageConvertersConfiguration.MappingJackson2HttpMessageConverterConfiguration:
+      Did not match:
+         - AnyNestedCondition 0 matched 2 did not; NestedCondition on Jackson2HttpMessageConvertersConfiguration.PreferJackson2OrJacksonUnavailableCondition.JacksonUnavailable @ConditionalOnMissingBean (types: org.springframework.boot.http.converter.autoconfigure.JacksonHttpMessageConvertersConfiguration$JacksonJsonHttpMessageConvertersCustomizer; SearchStrategy: all) found beans of type 'org.springframework.boot.http.converter.autoconfigure.JacksonHttpMessageConvertersConfiguration$JacksonJsonHttpMessageConvertersCustomizer' jacksonJsonHttpMessageConvertersCustomizer; NestedCondition on Jackson2HttpMessageConvertersConfiguration.PreferJackson2OrJacksonUnavailableCondition.Jackson2Preferred @ConditionalOnProperty (spring.http.converters.preferred-json-mapper=jackson2) did not find property 'spring.http.converters.preferred-json-mapper' (Jackson2HttpMessageConvertersConfiguration.PreferJackson2OrJacksonUnavailableCondition)
+      Matched:
+         - @ConditionalOnClass found required class 'com.fasterxml.jackson.databind.ObjectMapper' (OnClassCondition)
+
+   Jackson2HttpMessageConvertersConfiguration.MappingJackson2XmlHttpMessageConverterConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.fasterxml.jackson.dataformat.xml.XmlMapper' (OnClassCondition)
+
+   JacksonAutoConfiguration.CborConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'tools.jackson.dataformat.cbor.CBORMapper' (OnClassCondition)
+
+   JacksonAutoConfiguration.XmlConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'tools.jackson.dataformat.xml.XmlMapper' (OnClassCondition)
+
+   JacksonHttpMessageConvertersConfiguration.JacksonXmlHttpMessageConverterConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'tools.jackson.dataformat.xml.XmlMapper' (OnClassCondition)
+
+   JmxAutoConfiguration:
+      Did not match:
+         - @ConditionalOnBooleanProperty (spring.jmx.enabled=true) found different value in property 'spring.jmx.enabled' (OnPropertyCondition)
+      Matched:
+         - @ConditionalOnClass found required class 'org.springframework.jmx.export.MBeanExporter' (OnClassCondition)
+
+   JndiDataSourceAutoConfiguration:
+      Did not match:
+         - @ConditionalOnProperty (spring.datasource.jndi-name) did not find property 'spring.datasource.jndi-name' (OnPropertyCondition)
+      Matched:
+         - @ConditionalOnClass found required classes 'javax.sql.DataSource', 'org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType' (OnClassCondition)
+
+   JndiJtaConfiguration:
+      Did not match:
+         - @ConditionalOnJndi JNDI environment is not available (OnJndiCondition)
+      Matched:
+         - @ConditionalOnClass found required class 'org.springframework.transaction.jta.JtaTransactionManager' (OnClassCondition)
+
+   JpaBaseConfiguration.JpaWebConfiguration:
+      Did not match:
+         - @ConditionalOnBooleanProperty (spring.jpa.open-in-view=true) found different value in property 'spring.jpa.open-in-view' (OnPropertyCondition)
+      Matched:
+         - @ConditionalOnClass found required class 'org.springframework.web.servlet.config.annotation.WebMvcConfigurer' (OnClassCondition)
+         - found 'session' scope (OnWebApplicationCondition)
+
+   JsonbHttpMessageConvertersConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'jakarta.json.bind.Jsonb' (OnClassCondition)
+
+   KotlinSerializationHttpMessageConvertersConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required classes 'kotlinx.serialization.Serializable', 'kotlinx.serialization.json.Json' (OnClassCondition)
+
+   LazyConnectionDataSourceConfiguration:
+      Did not match:
+         - @ConditionalOnProperty (spring.datasource.connection-fetch=lazy) did not find property 'spring.datasource.connection-fetch' (OnPropertyCondition)
+
+   MessageSourceAutoConfiguration:
+      Did not match:
+         - ResourceBundle did not find bundle with basename messages (MessageSourceAutoConfiguration.ResourceBundleCondition)
+
+   MockMvcAutoConfiguration#dispatcherServlet:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.web.servlet.DispatcherServlet; SearchStrategy: all) found beans of type 'org.springframework.web.servlet.DispatcherServlet' dispatcherServlet (OnBeanCondition)
+
+   MockMvcAutoConfiguration#dispatcherServletPath:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.boot.webmvc.autoconfigure.DispatcherServletPath; SearchStrategy: all) found beans of type 'org.springframework.boot.webmvc.autoconfigure.DispatcherServletPath' dispatcherServletRegistration (OnBeanCondition)
+
+   MockMvcWebClientAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.htmlunit.WebClient' (OnClassCondition)
+
+   MockMvcWebDriverAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.openqa.selenium.htmlunit.HtmlUnitDriver' (OnClassCondition)
+
+   ProjectInfoAutoConfiguration#buildProperties:
+      Did not match:
+         - @ConditionalOnResource did not find resource '${spring.info.build.location:classpath:META-INF/build-info.properties}' (OnResourceCondition)
+
+   ProjectInfoAutoConfiguration#gitProperties:
+      Did not match:
+         - GitResource did not find git info at classpath:git.properties (ProjectInfoAutoConfiguration.GitResourceAvailableCondition)
+
+   ServletHttpExchangesAutoConfiguration:
+      Did not match:
+         - @ConditionalOnBean did not find required type 'org.springframework.boot.actuate.web.exchanges.HttpExchangeRepository' (OnBeanCondition)
+
+   ServletManagementContextAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.boot.actuate.autoconfigure.endpoint.web.WebEndpointProperties' (OnClassCondition)
+
+   ServletMappingsAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.boot.actuate.autoconfigure.endpoint.condition.ConditionalOnAvailableEndpoint' (OnClassCondition)
+
+   ServletWebServerConfiguration#forwardedHeaderFilter:
+      Did not match:
+         - @ConditionalOnProperty (server.forward-headers-strategy=framework) did not find property 'server.forward-headers-strategy' (OnPropertyCondition)
+
+   SpringApplicationAdminJmxAutoConfiguration:
+      Did not match:
+         - @ConditionalOnBooleanProperty (spring.application.admin.enabled=true) did not find property 'spring.application.admin.enabled' (OnPropertyCondition)
+
+   TaskExecutorConfigurations.AsyncConfigurerWrapperConfiguration:
+      Did not match:
+         - @ConditionalOnBean (types: org.springframework.scheduling.annotation.AsyncConfigurer; SearchStrategy: all) did not find any beans of type org.springframework.scheduling.annotation.AsyncConfigurer (OnBeanCondition)
+
+   TaskExecutorConfigurations.SimpleAsyncTaskExecutorBuilderConfiguration#simpleAsyncTaskExecutorBuilderVirtualThreads:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.boot.task.SimpleAsyncTaskExecutorBuilder; SearchStrategy: all) found beans of type 'org.springframework.boot.task.SimpleAsyncTaskExecutorBuilder' simpleAsyncTaskExecutorBuilder (OnBeanCondition)
+
+   TaskExecutorConfigurations.TaskExecutorConfiguration#applicationTaskExecutorVirtualThreads:
+      Did not match:
+         - @ConditionalOnThreading did not find VIRTUAL (OnThreadingCondition)
+
+   TaskExecutorConfigurations.TaskExecutorContextPropagationConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'io.micrometer.context.ContextSnapshot' (OnClassCondition)
+
+   TaskSchedulingAutoConfiguration#scheduledBeanLazyInitializationExcludeFilter:
+      Did not match:
+         - @ConditionalOnBean (names: org.springframework.scheduling.config.internalScheduledAnnotationProcessor; SearchStrategy: all) did not find any beans named org.springframework.scheduling.config.internalScheduledAnnotationProcessor (OnBeanCondition)
+
+   TaskSchedulingConfigurations.SimpleAsyncTaskSchedulerBuilderConfiguration#simpleAsyncTaskSchedulerBuilderVirtualThreads:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.boot.task.SimpleAsyncTaskSchedulerBuilder; SearchStrategy: all) found beans of type 'org.springframework.boot.task.SimpleAsyncTaskSchedulerBuilder' simpleAsyncTaskSchedulerBuilder (OnBeanCondition)
+
+   TaskSchedulingConfigurations.TaskSchedulerConfiguration:
+      Did not match:
+         - @ConditionalOnBean (names: org.springframework.scheduling.config.internalScheduledAnnotationProcessor; SearchStrategy: all) did not find any beans named org.springframework.scheduling.config.internalScheduledAnnotationProcessor (OnBeanCondition)
+
+   TomcatMetricsAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'io.micrometer.core.instrument.binder.tomcat.TomcatMetrics' (OnClassCondition)
+
+   TomcatReactiveManagementContextAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.boot.actuate.autoconfigure.web.server.ManagementContextFactory' (OnClassCondition)
+
+   TomcatReactiveWebServerAutoConfiguration:
+      Did not match:
+         - @ConditionalOnWebApplication did not find reactive web application classes (OnWebApplicationCondition)
+
+   TomcatServletManagementContextAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.boot.actuate.autoconfigure.web.server.ManagementContextFactory' (OnClassCondition)
+
+   TomcatServletWebServerAutoConfiguration#tomcatForwardedHeaderFilterCustomizer:
+      Did not match:
+         - @ConditionalOnProperty (server.forward-headers-strategy=framework) did not find property 'server.forward-headers-strategy' (OnPropertyCondition)
+
+   TomcatWebServerConfiguration:
+      Did not match:
+         - Application is deployed as a WAR file. (OnWarDeploymentCondition)
+
+   TransactionAutoConfiguration#transactionalOperator:
+      Did not match:
+         - @ConditionalOnSingleCandidate (types: org.springframework.transaction.ReactiveTransactionManager; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TransactionAutoConfiguration.AspectJTransactionManagementConfiguration:
+      Did not match:
+         - @ConditionalOnBean (types: org.springframework.transaction.aspectj.AbstractTransactionAspect; SearchStrategy: all) did not find any beans of type org.springframework.transaction.aspectj.AbstractTransactionAspect (OnBeanCondition)
+
+   TransactionAutoConfiguration.EnableTransactionManagementConfiguration.JdkDynamicAutoProxyConfiguration:
+      Did not match:
+         - @ConditionalOnBooleanProperty (spring.aop.proxy-target-class=false) did not find property 'spring.aop.proxy-target-class' (OnPropertyCondition)
+
+   WebMvcAutoConfiguration#hiddenHttpMethodFilter:
+      Did not match:
+         - @ConditionalOnBooleanProperty (spring.mvc.hiddenmethod.filter.enabled=true) did not find property 'spring.mvc.hiddenmethod.filter.enabled' (OnPropertyCondition)
+
+   WebMvcAutoConfiguration.ProblemDetailsErrorHandlingConfiguration:
+      Did not match:
+         - @ConditionalOnBooleanProperty (spring.mvc.problemdetails.enabled=true) did not find property 'spring.mvc.problemdetails.enabled' (OnPropertyCondition)
+
+   WebMvcAutoConfiguration.ResourceChainCustomizerConfiguration:
+      Did not match:
+         - @ConditionalOnEnabledResourceChain did not find class org.webjars.WebJarVersionLocator (OnEnabledResourceChainCondition)
+
+   WebMvcAutoConfiguration.WebMvcAutoConfigurationAdapter#beanNameViewResolver:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.web.servlet.view.BeanNameViewResolver; SearchStrategy: all) found beans of type 'org.springframework.web.servlet.view.BeanNameViewResolver' beanNameViewResolver (OnBeanCondition)
+
+   WebMvcHealthEndpointExtensionAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.boot.health.actuate.endpoint.HealthEndpoint' (OnClassCondition)
+
+   WebMvcMappingsAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.boot.actuate.autoconfigure.endpoint.condition.ConditionalOnAvailableEndpoint' (OnClassCondition)
+
+   WebMvcObservationAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.boot.micrometer.observation.autoconfigure.ObservationProperties' (OnClassCondition)
+
+   XADataSourceAutoConfiguration:
+      Did not match:
+         - @ConditionalOnBean (types: org.springframework.boot.jdbc.XADataSourceWrapper; SearchStrategy: all) did not find any beans of type org.springframework.boot.jdbc.XADataSourceWrapper (OnBeanCondition)
+      Matched:
+         - @ConditionalOnClass found required classes 'javax.sql.DataSource', 'jakarta.transaction.TransactionManager', 'org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType' (OnClassCondition)
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    org.springframework.boot.autoconfigure.context.ConfigurationPropertiesAutoConfiguration
+
+    org.springframework.boot.autoconfigure.ssl.SslAutoConfiguration
+
+    org.springframework.boot.autoconfigure.context.LifecycleAutoConfiguration
+
+    org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration
+
+    org.springframework.boot.autoconfigure.availability.ApplicationAvailabilityAutoConfiguration
+
+    org.springframework.boot.autoconfigure.info.ProjectInfoAutoConfiguration
+
+
+
+2026-11-10T15:50:56.637+09:00  INFO 2920 --- [study] [    Test worker] com.umc.movie.Week7ApiTests              : Started Week7ApiTests in 2.314 seconds (process running for 3.041)
+2026-11-10T15:50:56.638+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.b.a.ApplicationAvailabilityBean      : Application availability state LivenessState changed to CORRECT
+2026-11-10T15:50:56.639+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.b.a.ApplicationAvailabilityBean      : Application availability state ReadinessState changed to ACCEPTING_TRAFFIC
+2026-11-10T15:50:56.825+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.AuthController#login(LoginRequest)
+2026-11-10T15:50:56.851+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [LoginRequest[email=invalid, password=x]]
+2026-11-10T15:50:56.874+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleValidation(MethodArgumentNotValidException)
+2026-11-10T15:50:56.876+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:56.877+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=COMMON4001, message=email: 이메일 형식이 올바르지 않습니다., result=null]]
+2026-11-10T15:50:56.885+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<com.umc.movie.dto.ApiResponse<com.umc.movie.dto.LoginResponse>> com.umc.movie.controller.AuthController.login(com.umc.movie.dto.LoginRequest): [Field error in object 'loginRequest' on field 'email': rejected value [invalid]; codes [Email.loginRequest.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [loginRequest.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@33f17d3d,.*]; default message [이메일 형식이 올바르지 않습니다.]] ]
+2026-11-10T15:50:56.900+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.AuthController#login(LoginRequest)
+2026-11-10T15:50:56.900+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [LoginRequest[email=a@example.com, password= ]]
+2026-11-10T15:50:56.907+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleValidation(MethodArgumentNotValidException)
+2026-11-10T15:50:56.907+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:56.907+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=COMMON4001, message=password: 비밀번호를 입력해주세요., result=null]]
+2026-11-10T15:50:56.908+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<com.umc.movie.dto.ApiResponse<com.umc.movie.dto.LoginResponse>> com.umc.movie.controller.AuthController.login(com.umc.movie.dto.LoginRequest): [Field error in object 'loginRequest' on field 'password': rejected value [ ]; codes [NotBlank.loginRequest.password,NotBlank.password,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [loginRequest.password,password]; arguments []; default message [password]]; default message [비밀번호를 입력해주세요.]] ]
+2026-11-10T15:50:56.971+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : insert into member (email,nickname,password,member_id) values (?,?,?,default)
+2026-11-10T15:50:56.985+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.AuthController#login(LoginRequest)
+2026-11-10T15:50:56.986+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [LoginRequest[email=legacy@example.com, password=old]]
+2026-11-10T15:50:57.188+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.email=?
+2026-11-10T15:50:57.285+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.286+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON200, message=로그인에 성공했습니다., result=LoginResponse[nickname=기존회원 (truncated)...]
+2026-11-10T15:50:57.296+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#signUp(SignUpRequest)
+2026-11-10T15:50:57.299+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [SignUpRequest[email=profile@example.com, password=Umc!1234, nickname=회원profile]]
+2026-11-10T15:50:57.309+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.email=? fetch first ? rows only
+2026-11-10T15:50:57.311+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.nickname=? fetch first ? rows only
+2026-11-10T15:50:57.356+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : insert into member (email,nickname,password,member_id) values (?,?,?,default)
+2026-11-10T15:50:57.357+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.357+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON201, message=회원가입에 성공했습니다., result=MemberResponse[memberId=4, (truncated)...]
+2026-11-10T15:50:57.360+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.email=?
+2026-11-10T15:50:57.362+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.member_id=?
+2026-11-10T15:50:57.363+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#signUp(SignUpRequest)
+2026-11-10T15:50:57.365+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [SignUpRequest[email=other@example.com, password=Umc!1234, nickname=회원other]]
+2026-11-10T15:50:57.365+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.email=? fetch first ? rows only
+2026-11-10T15:50:57.366+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.nickname=? fetch first ? rows only
+2026-11-10T15:50:57.410+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : insert into member (email,nickname,password,member_id) values (?,?,?,default)
+2026-11-10T15:50:57.411+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.411+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON201, message=회원가입에 성공했습니다., result=MemberResponse[memberId=5, (truncated)...]
+2026-11-10T15:50:57.412+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.email=?
+2026-11-10T15:50:57.412+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.member_id=?
+2026-11-10T15:50:57.413+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.AuthController#login(LoginRequest)
+2026-11-10T15:50:57.413+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [LoginRequest[email=profile@example.com, password=Umc!1234]]
+2026-11-10T15:50:57.414+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.email=?
+2026-11-10T15:50:57.459+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.459+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON200, message=로그인에 성공했습니다., result=LoginResponse[nickname=회원pr (truncated)...]
+2026-11-10T15:50:57.463+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#getMyInfo(Long)
+2026-11-10T15:50:57.489+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.490+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON200, message=회원 정보를 조회했습니다., result=MemberInfoResponse[email= (truncated)...]
+2026-11-10T15:50:57.492+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#updateMyInfo(Long, MemberUpdateRequest)
+2026-11-10T15:50:57.493+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [MemberUpdateRequest[nickname=회원profile]]
+2026-11-10T15:50:57.503+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.nickname=? and m1_0.member_id<>? fetch first ? rows only
+2026-11-10T15:50:57.505+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.505+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON200, message=회원 정보를 수정했습니다., result=MemberInfoResponse[email= (truncated)...]
+2026-11-10T15:50:57.505+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#updateMyInfo(Long, MemberUpdateRequest)
+2026-11-10T15:50:57.507+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [MemberUpdateRequest[nickname=회원other]]
+2026-11-10T15:50:57.508+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.nickname=? and m1_0.member_id<>? fetch first ? rows only
+2026-11-10T15:50:57.509+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.510+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.510+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=MEMBER409_1, message=이미 사용 중인 닉네임입니다., result=null]]
+2026-11-10T15:50:57.510+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 이미 사용 중인 닉네임입니다.]
+2026-11-10T15:50:57.511+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#updateMyInfo(Long, MemberUpdateRequest)
+2026-11-10T15:50:57.512+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [MemberUpdateRequest[nickname= ]]
+2026-11-10T15:50:57.512+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleValidation(MethodArgumentNotValidException)
+2026-11-10T15:50:57.513+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.513+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=COMMON4001, message=nickname: 닉네임은 2자 이상 12자 이하여야 합니다. / nickname: (truncated)...]
+2026-11-10T15:50:57.513+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public org.springframework.http.ResponseEntity<com.umc.movie.dto.ApiResponse<com.umc.movie.dto.MemberInfoResponse>> com.umc.movie.controller.MemberController.updateMyInfo(java.lang.Long,com.umc.movie.dto.MemberUpdateRequest) with 2 errors: [Field error in object 'memberUpdateRequest' on field 'nickname': rejected value [ ]; codes [Size.memberUpdateRequest.nickname,Size.nickname,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [memberUpdateRequest.nickname,nickname]; arguments []; default message [nickname],12,2]; default message [닉네임은 2자 이상 12자 이하여야 합니다.]] [Field error in object 'memberUpdateRequest' on field 'nickname': rejected value [ ]; codes [NotBlank.memberUpdateRequest.nickname,NotBlank.nickname,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [memberUpdateRequest.nickname,nickname]; arguments []; default message [nickname]]; default message [닉네임을 입력해주세요.]] ]
+2026-11-10T15:50:57.513+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#updateMyInfo(Long, MemberUpdateRequest)
+2026-11-10T15:50:57.515+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [MemberUpdateRequest[nickname=가]]
+2026-11-10T15:50:57.515+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleValidation(MethodArgumentNotValidException)
+2026-11-10T15:50:57.515+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.515+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=COMMON4001, message=nickname: 닉네임은 2자 이상 12자 이하여야 합니다., result=nul (truncated)...]
+2026-11-10T15:50:57.515+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public org.springframework.http.ResponseEntity<com.umc.movie.dto.ApiResponse<com.umc.movie.dto.MemberInfoResponse>> com.umc.movie.controller.MemberController.updateMyInfo(java.lang.Long,com.umc.movie.dto.MemberUpdateRequest): [Field error in object 'memberUpdateRequest' on field 'nickname': rejected value [가]; codes [Size.memberUpdateRequest.nickname,Size.nickname,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [memberUpdateRequest.nickname,nickname]; arguments []; default message [nickname],12,2]; default message [닉네임은 2자 이상 12자 이하여야 합니다.]] ]
+2026-11-10T15:50:57.517+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#updateMyInfo(Long, MemberUpdateRequest)
+2026-11-10T15:50:57.518+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [MemberUpdateRequest[nickname=가가가가가가가가가가가가가]]
+2026-11-10T15:50:57.518+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleValidation(MethodArgumentNotValidException)
+2026-11-10T15:50:57.518+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.518+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=COMMON4001, message=nickname: 닉네임은 2자 이상 12자 이하여야 합니다., result=nul (truncated)...]
+2026-11-10T15:50:57.519+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public org.springframework.http.ResponseEntity<com.umc.movie.dto.ApiResponse<com.umc.movie.dto.MemberInfoResponse>> com.umc.movie.controller.MemberController.updateMyInfo(java.lang.Long,com.umc.movie.dto.MemberUpdateRequest): [Field error in object 'memberUpdateRequest' on field 'nickname': rejected value [가가가가가가가가가가가가가]; codes [Size.memberUpdateRequest.nickname,Size.nickname,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [memberUpdateRequest.nickname,nickname]; arguments []; default message [nickname],12,2]; default message [닉네임은 2자 이상 12자 이하여야 합니다.]] ]
+2026-11-10T15:50:57.520+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#updateMyInfo(Long, MemberUpdateRequest)
+2026-11-10T15:50:57.520+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [MemberUpdateRequest[nickname=수정닉네임]]
+2026-11-10T15:50:57.521+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.nickname=? and m1_0.member_id<>? fetch first ? rows only
+2026-11-10T15:50:57.525+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : update member set email=?,nickname=?,password=? where member_id=?
+2026-11-10T15:50:57.527+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.527+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON200, message=회원 정보를 수정했습니다., result=MemberInfoResponse[email= (truncated)...]
+2026-11-10T15:50:57.553+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#signUp(SignUpRequest)
+2026-11-10T15:50:57.553+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [SignUpRequest[email=a@example.com, password=Umc!1234, nickname=회원a]]
+2026-11-10T15:50:57.555+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.email=? fetch first ? rows only
+2026-11-10T15:50:57.555+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.nickname=? fetch first ? rows only
+2026-11-10T15:50:57.599+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : insert into member (email,nickname,password,member_id) values (?,?,?,default)
+2026-11-10T15:50:57.600+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.600+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON201, message=회원가입에 성공했습니다., result=MemberResponse[memberId=6, (truncated)...]
+2026-11-10T15:50:57.601+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.email=?
+2026-11-10T15:50:57.602+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.member_id=?
+2026-11-10T15:50:57.602+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#signUp(SignUpRequest)
+2026-11-10T15:50:57.603+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [SignUpRequest[email=b@example.com, password=Umc!1234, nickname=회원b]]
+2026-11-10T15:50:57.603+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.email=? fetch first ? rows only
+2026-11-10T15:50:57.604+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.nickname=? fetch first ? rows only
+2026-11-10T15:50:57.648+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : insert into member (email,nickname,password,member_id) values (?,?,?,default)
+2026-11-10T15:50:57.650+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.650+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON201, message=회원가입에 성공했습니다., result=MemberResponse[memberId=7, (truncated)...]
+2026-11-10T15:50:57.651+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.email=?
+2026-11-10T15:50:57.651+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.member_id=?
+2026-11-10T15:50:57.652+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.AuthController#login(LoginRequest)
+2026-11-10T15:50:57.652+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [LoginRequest[email=a@example.com, password=Umc!1234]]
+2026-11-10T15:50:57.653+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.email=?
+2026-11-10T15:50:57.698+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.698+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON200, message=로그인에 성공했습니다., result=LoginResponse[nickname=회원a, (truncated)...]
+2026-11-10T15:50:57.699+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.AuthController#login(LoginRequest)
+2026-11-10T15:50:57.700+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [LoginRequest[email=b@example.com, password=Umc!1234]]
+2026-11-10T15:50:57.701+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.email=?
+2026-11-10T15:50:57.746+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.746+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON200, message=로그인에 성공했습니다., result=LoginResponse[nickname=회원b, (truncated)...]
+2026-11-10T15:50:57.747+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.RatingController#create(Long, CreateRatingRequest)
+2026-11-10T15:50:57.751+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [CreateRatingRequest[movieId=90077, score=5, comment=등록 후기]]
+2026-11-10T15:50:57.760+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select r1_0.rating_id from rating r1_0 where r1_0.member_id=? and r1_0.movie_id=? fetch first ? rows only
+2026-11-10T15:50:57.761+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : insert into rating (comment,member_id,movie_id,score,rating_id) values (?,?,?,?,default)
+2026-11-10T15:50:57.763+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select r1_0.rating_id,r1_0.comment,r1_0.created_at,r1_0.member_id,r1_0.movie_id,r1_0.score,r1_0.updated_at from rating r1_0 where r1_0.rating_id=?
+2026-11-10T15:50:57.765+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.766+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON201, message=평점 등록에 성공했습니다., result=RatingResponse[ratingId=4 (truncated)...]
+2026-11-10T15:50:57.768+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.RatingController#create(Long, CreateRatingRequest)
+2026-11-10T15:50:57.769+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [CreateRatingRequest[movieId=90077, score=4, comment=null]]
+2026-11-10T15:50:57.770+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select r1_0.rating_id from rating r1_0 where r1_0.member_id=? and r1_0.movie_id=? fetch first ? rows only
+2026-11-10T15:50:57.770+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.771+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.771+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=RATING409_1, message=이미 이 영화에 평점을 남기셨습니다., result=null]]
+2026-11-10T15:50:57.771+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 이미 이 영화에 평점을 남기셨습니다.]
+2026-11-10T15:50:57.772+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.RatingController#update(Long, Long, UpdateRatingRequest)
+2026-11-10T15:50:57.773+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [UpdateRatingRequest[score=3, comment=수정 후기]]
+2026-11-10T15:50:57.777+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : update rating set comment=?,member_id=?,movie_id=?,score=?,updated_at=? where rating_id=?
+2026-11-10T15:50:57.778+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.778+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Writing [ApiResponse[isSuccess=true, code=COMMON200, message=평점 수정에 성공했습니다., result=RatingResponse[ratingId=4 (truncated)...]
+2026-11-10T15:50:57.779+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.RatingController#update(Long, Long, UpdateRatingRequest)
+2026-11-10T15:50:57.780+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [UpdateRatingRequest[score=1, comment=null]]
+2026-11-10T15:50:57.781+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.781+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.781+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=RATING403_1, message=본인이 작성한 평점만 수정하거나 삭제할 수 있습니다., result=null]]
+2026-11-10T15:50:57.781+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 본인이 작성한 평점만 수정하거나 삭제할 수 있습니다.]
+2026-11-10T15:50:57.782+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.RatingController#delete(Long, Long)
+2026-11-10T15:50:57.783+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.783+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.783+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=RATING403_1, message=본인이 작성한 평점만 수정하거나 삭제할 수 있습니다., result=null]]
+2026-11-10T15:50:57.783+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 본인이 작성한 평점만 수정하거나 삭제할 수 있습니다.]
+2026-11-10T15:50:57.784+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#getMyInfo(Long)
+2026-11-10T15:50:57.784+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.784+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.784+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_2, message=로그인이 필요한 요청입니다., result=null]]
+2026-11-10T15:50:57.784+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 로그인이 필요한 요청입니다.]
+2026-11-10T15:50:57.785+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.RatingController#delete(Long, Long)
+2026-11-10T15:50:57.785+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select r1_0.rating_id,r1_0.comment,r1_0.created_at,r1_0.member_id,r1_0.movie_id,r1_0.score,r1_0.updated_at from rating r1_0 where r1_0.rating_id=?
+2026-11-10T15:50:57.786+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.786+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.786+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=RATING404_1, message=해당 평점을 찾을 수 없습니다., result=null]]
+2026-11-10T15:50:57.786+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 해당 평점을 찾을 수 없습니다.]
+2026-11-10T15:50:57.787+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#ratings(Long)
+2026-11-10T15:50:57.798+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select count(*) from member m1_0 where m1_0.member_id=?
+2026-11-10T15:50:57.807+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select r1_0.rating_id,r1_0.comment,r1_0.created_at,r1_0.member_id,r1_0.movie_id,r1_0.score,r1_0.updated_at from rating r1_0 where r1_0.member_id=? order by r1_0.created_at desc,r1_0.rating_id desc
+2026-11-10T15:50:57.808+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.808+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Writing [[RatingResponse[ratingId=4, movieId=90077, score=3, comment=수정 후기, createdAt=2026-11-10T15:50:57.761 (truncated)...]
+2026-11-10T15:50:57.809+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.RatingController#delete(Long, Long)
+2026-11-10T15:50:57.813+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : delete from rating where rating_id=?
+2026-11-10T15:50:57.813+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.814+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON200, message=평점을 삭제했습니다., result=null]]
+2026-11-10T15:50:57.814+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#ratings(Long)
+2026-11-10T15:50:57.815+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select count(*) from member m1_0 where m1_0.member_id=?
+2026-11-10T15:50:57.815+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select r1_0.rating_id,r1_0.comment,r1_0.created_at,r1_0.member_id,r1_0.movie_id,r1_0.score,r1_0.updated_at from rating r1_0 where r1_0.member_id=? order by r1_0.created_at desc,r1_0.rating_id desc
+2026-11-10T15:50:57.816+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.816+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Writing [[]]
+2026-11-10T15:50:57.821+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#getMyInfo(Long)
+2026-11-10T15:50:57.822+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.member_id=?
+2026-11-10T15:50:57.823+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.823+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.823+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=MEMBER404_1, message=해당 회원을 찾을 수 없습니다., result=null]]
+2026-11-10T15:50:57.823+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 해당 회원을 찾을 수 없습니다.]
+2026-11-10T15:50:57.825+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.RatingController#create(Long, CreateRatingRequest)
+2026-11-10T15:50:57.825+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [CreateRatingRequest[movieId=88, score=5, comment=null]]
+2026-11-10T15:50:57.826+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.member_id=?
+2026-11-10T15:50:57.826+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.826+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.826+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=MEMBER404_1, message=해당 회원을 찾을 수 없습니다., result=null]]
+2026-11-10T15:50:57.826+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 해당 회원을 찾을 수 없습니다.]
+2026-11-10T15:50:57.829+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#getMyInfo(Long)
+2026-11-10T15:50:57.829+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.829+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.829+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_2, message=로그인이 필요한 요청입니다., result=null]]
+2026-11-10T15:50:57.830+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 로그인이 필요한 요청입니다.]
+2026-11-10T15:50:57.830+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#updateMyInfo(Long, MemberUpdateRequest)
+2026-11-10T15:50:57.830+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.830+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.830+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_2, message=로그인이 필요한 요청입니다., result=null]]
+2026-11-10T15:50:57.831+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 로그인이 필요한 요청입니다.]
+2026-11-10T15:50:57.831+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.RatingController#create(Long, CreateRatingRequest)
+2026-11-10T15:50:57.831+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.831+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.831+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_2, message=로그인이 필요한 요청입니다., result=null]]
+2026-11-10T15:50:57.831+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 로그인이 필요한 요청입니다.]
+2026-11-10T15:50:57.832+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.RatingController#update(Long, Long, UpdateRatingRequest)
+2026-11-10T15:50:57.832+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.832+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.832+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_2, message=로그인이 필요한 요청입니다., result=null]]
+2026-11-10T15:50:57.833+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 로그인이 필요한 요청입니다.]
+2026-11-10T15:50:57.833+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.RatingController#delete(Long, Long)
+2026-11-10T15:50:57.833+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.833+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.833+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_2, message=로그인이 필요한 요청입니다., result=null]]
+2026-11-10T15:50:57.834+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 로그인이 필요한 요청입니다.]
+2026-11-10T15:50:57.834+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#getMyInfo(Long)
+2026-11-10T15:50:57.834+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.834+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.834+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_2, message=로그인이 필요한 요청입니다., result=null]]
+2026-11-10T15:50:57.834+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 로그인이 필요한 요청입니다.]
+2026-11-10T15:50:57.835+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#getMyInfo(Long)
+2026-11-10T15:50:57.835+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.835+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.835+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_2, message=로그인이 필요한 요청입니다., result=null]]
+2026-11-10T15:50:57.835+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 로그인이 필요한 요청입니다.]
+2026-11-10T15:50:57.837+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#getMyInfo(Long)
+2026-11-10T15:50:57.837+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.838+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.838+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_3, message=유효하지 않은 토큰입니다., result=null]]
+2026-11-10T15:50:57.838+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 유효하지 않은 토큰입니다.]
+2026-11-10T15:50:57.839+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#getMyInfo(Long)
+2026-11-10T15:50:57.839+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.840+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.840+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_3, message=유효하지 않은 토큰입니다., result=null]]
+2026-11-10T15:50:57.840+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 유효하지 않은 토큰입니다.]
+2026-11-10T15:50:57.841+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#getMyInfo(Long)
+2026-11-10T15:50:57.842+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.842+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.842+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_3, message=유효하지 않은 토큰입니다., result=null]]
+2026-11-10T15:50:57.842+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 유효하지 않은 토큰입니다.]
+2026-11-10T15:50:57.846+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#getMyInfo(Long)
+2026-11-10T15:50:57.846+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.846+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.846+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_3, message=유효하지 않은 토큰입니다., result=null]]
+2026-11-10T15:50:57.846+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 유효하지 않은 토큰입니다.]
+2026-11-10T15:50:57.847+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#getMyInfo(Long)
+2026-11-10T15:50:57.848+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.848+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.848+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_3, message=유효하지 않은 토큰입니다., result=null]]
+2026-11-10T15:50:57.848+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 유효하지 않은 토큰입니다.]
+2026-11-10T15:50:57.849+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#getMyInfo(Long)
+2026-11-10T15:50:57.849+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.849+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.849+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_3, message=유효하지 않은 토큰입니다., result=null]]
+2026-11-10T15:50:57.850+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 유효하지 않은 토큰입니다.]
+2026-11-10T15:50:57.851+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#getMyInfo(Long)
+2026-11-10T15:50:57.851+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.851+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.851+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_3, message=유효하지 않은 토큰입니다., result=null]]
+2026-11-10T15:50:57.851+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 유효하지 않은 토큰입니다.]
+2026-11-10T15:50:57.852+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#getMyInfo(Long)
+2026-11-10T15:50:57.852+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:57.852+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.852+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_3, message=유효하지 않은 토큰입니다., result=null]]
+2026-11-10T15:50:57.853+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 유효하지 않은 토큰입니다.]
+2026-11-10T15:50:57.856+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping$HttpOptionsHandler#handle()
+2026-11-10T15:50:57.861+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#updateMyInfo(Long, MemberUpdateRequest)
+2026-11-10T15:50:57.862+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping$HttpOptionsHandler#handle()
+2026-11-10T15:50:57.862+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.RatingController#update(Long, Long, UpdateRatingRequest)
+2026-11-10T15:50:57.863+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2026-11-10T15:50:57.864+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found for path [does-not-exist]
+2026-11-10T15:50:57.864+09:00 DEBUG 2920 --- [study] [    Test worker] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource does-not-exist for request '/does-not-exist'.]
+2026-11-10T15:50:57.868+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#signUp(SignUpRequest)
+2026-11-10T15:50:57.869+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [SignUpRequest[email=token@example.com, password=Umc!1234, nickname=회원token]]
+2026-11-10T15:50:57.869+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.email=? fetch first ? rows only
+2026-11-10T15:50:57.870+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.nickname=? fetch first ? rows only
+2026-11-10T15:50:57.915+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : insert into member (email,nickname,password,member_id) values (?,?,?,default)
+2026-11-10T15:50:57.915+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.916+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON201, message=회원가입에 성공했습니다., result=MemberResponse[memberId=8, (truncated)...]
+2026-11-10T15:50:57.916+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.email=?
+2026-11-10T15:50:57.917+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.member_id=?
+2026-11-10T15:50:57.917+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.AuthController#login(LoginRequest)
+2026-11-10T15:50:57.918+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [LoginRequest[email=token@example.com, password=Umc!1234]]
+2026-11-10T15:50:57.918+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.email=?
+2026-11-10T15:50:57.963+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:57.963+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON200, message=로그인에 성공했습니다., result=LoginResponse[nickname=회원to (truncated)...]
+2026-11-10T15:50:57.971+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#signUp(SignUpRequest)
+2026-11-10T15:50:57.972+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [SignUpRequest[email=fail@example.com, password=Umc!1234, nickname=회원fail]]
+2026-11-10T15:50:57.972+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.email=? fetch first ? rows only
+2026-11-10T15:50:57.973+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id from member m1_0 where m1_0.nickname=? fetch first ? rows only
+2026-11-10T15:50:58.018+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : insert into member (email,nickname,password,member_id) values (?,?,?,default)
+2026-11-10T15:50:58.018+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:58.019+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=true, code=COMMON201, message=회원가입에 성공했습니다., result=MemberResponse[memberId=9, (truncated)...]
+2026-11-10T15:50:58.020+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.email=?
+2026-11-10T15:50:58.020+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.member_id=?
+2026-11-10T15:50:58.021+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.AuthController#login(LoginRequest)
+2026-11-10T15:50:58.021+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [LoginRequest[email=unknown@example.com, password=wrong]]
+2026-11-10T15:50:58.022+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.email=?
+2026-11-10T15:50:58.022+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:58.022+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:58.022+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_1, message=이메일 또는 비밀번호가 올바르지 않습니다., result=null]]
+2026-11-10T15:50:58.022+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 이메일 또는 비밀번호가 올바르지 않습니다.]
+2026-11-10T15:50:58.023+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.AuthController#login(LoginRequest)
+2026-11-10T15:50:58.023+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [LoginRequest[email=fail@example.com, password=wrong]]
+2026-11-10T15:50:58.024+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.email=?
+2026-11-10T15:50:58.069+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:58.069+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:58.069+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_1, message=이메일 또는 비밀번호가 올바르지 않습니다., result=null]]
+2026-11-10T15:50:58.069+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 이메일 또는 비밀번호가 올바르지 않습니다.]
+2026-11-10T15:50:58.073+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.AuthController#login(LoginRequest)
+2026-11-10T15:50:58.073+09:00 DEBUG 2920 --- [study] [    Test worker] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [LoginRequest[email=fail@example.com, password=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (truncated)...]
+2026-11-10T15:50:58.074+09:00 DEBUG 2920 --- [study] [    Test worker] org.hibernate.SQL                        : select m1_0.member_id,m1_0.created_at,m1_0.email,m1_0.nickname,m1_0.password,m1_0.updated_at from member m1_0 where m1_0.email=?
+2026-11-10T15:50:58.074+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:58.074+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:58.074+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_1, message=이메일 또는 비밀번호가 올바르지 않습니다., result=null]]
+2026-11-10T15:50:58.074+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 이메일 또는 비밀번호가 올바르지 않습니다.]
+2026-11-10T15:50:58.078+09:00  WARN 2920 --- [study] [    Test worker] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' is not supported]
+2026-11-10T15:50:58.078+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2026-11-10T15:50:58.079+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found for path [members/1/ratings/1]
+2026-11-10T15:50:58.079+09:00 DEBUG 2920 --- [study] [    Test worker] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource members/1/ratings/1 for request '/members/1/ratings/1'.]
+2026-11-10T15:50:58.079+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2026-11-10T15:50:58.079+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found for path [members/1/ratings/1]
+2026-11-10T15:50:58.079+09:00 DEBUG 2920 --- [study] [    Test worker] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource members/1/ratings/1 for request '/members/1/ratings/1'.]
+2026-11-10T15:50:58.082+09:00 DEBUG 2920 --- [study] [    Test worker] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.umc.movie.controller.MemberController#getMyInfo(Long)
+2026-11-10T15:50:58.083+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Using @ExceptionHandler com.umc.movie.exception.GlobalExceptionHandler#handleApi(ApiException)
+2026-11-10T15:50:58.083+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-11-10T15:50:58.083+09:00 DEBUG 2920 --- [study] [    Test worker] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ApiResponse[isSuccess=false, code=AUTH401_4, message=토큰이 만료되었습니다. 다시 로그인해주세요., result=null]]
+2026-11-10T15:50:58.083+09:00 DEBUG 2920 --- [study] [    Test worker] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [com.umc.movie.exception.ApiException: 토큰이 만료되었습니다. 다시 로그인해주세요.]
+]]></system-out>
+  <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\USER\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.18.11\82212e5b3633e7a65fca8bec525762cfb6c9bae4\byte-buddy-agent-1.18.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>
