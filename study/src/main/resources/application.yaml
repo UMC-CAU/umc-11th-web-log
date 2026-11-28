@@ -11,3 +11,8 @@ spring:
     username: root
     password: "asdf0620?"
     driver-class-name: com.mysql.cj.jdbc.Driver
+
+# 실제 배포 시에는 반드시 JWT_SECRET 환경 변수로 32바이트 이상의 비밀값을 주입하세요.
+jwt:
+  secret: ${JWT_SECRET:local-dev-only-jwt-secret-change-me-0123456789}
+  access-expiration: ${JWT_ACCESS_EXPIRATION:3600}

@@ -13,11 +13,13 @@ public class CorsConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         if (enabled) {
-            registry.addMapping("/members/**")
-                    .allowedOrigins("http://localhost:5173", "http://127.0.0.1:5173",
-                            "http://localhost:5174", "http://127.0.0.1:5174")
-                    .allowedMethods("GET", "POST", "PATCH", "DELETE", "OPTIONS")
-                    .allowedHeaders("Content-Type");
+            for (String pattern : new String[]{"/members/**", "/auth/**", "/favorites/**", "/movie-records/**"}) {
+                registry.addMapping(pattern)
+                        .allowedOrigins("http://localhost:5173", "http://127.0.0.1:5173",
+                                "http://localhost:5174", "http://127.0.0.1:5174")
+                        .allowedMethods("GET", "POST", "PATCH", "DELETE", "OPTIONS")
+                        .allowedHeaders("Content-Type", "Authorization");
+            }
         }
     }
 }
