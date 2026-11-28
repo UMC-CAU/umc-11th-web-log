@@ -124,7 +124,7 @@ class Week8ApiTests {
         assertThat(count("rating", me.memberId(), 238)).isEqualTo(1);
         assertThat(count("favorite", me.memberId(), 238)).isEqualTo(1);
 
-        failure(authed(json(post("/movie-records"), body), me), 409, "RATING4091");
+        failure(authed(json(post("/movie-records"), body), me), 409, "RATING409_1");
         assertThat(count("rating", me.memberId(), 238)).isEqualTo(1);
         assertThat(count("favorite", me.memberId(), 238)).isEqualTo(1);
 
@@ -149,7 +149,7 @@ class Week8ApiTests {
                 .when(favorites).saveAndFlush(any());
 
         failure(authed(json(post("/movie-records"), "{\"movieId\":424,\"score\":5,\"addToFavorites\":true}"), me),
-                409, "COMMON4091");
+                409, "FAVORITE409_1");
         assertThat(count("rating", me.memberId(), 424)).isZero();
         assertThat(count("favorite", me.memberId(), 424)).isZero();
     }

@@ -19,6 +19,8 @@ repositories {
 
 dependencies {
     implementation 'org.springframework.security:spring-security-crypto'
+	// Swagger(OpenAPI) 문서 자동 생성 + Swagger UI. Spring Boot 4는 springdoc 3.x를 사용합니다.
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
@@ -38,4 +40,9 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+	// 터미널에서도 테스트 이름(@DisplayName)과 결과, 실패 이유를 바로 볼 수 있게 출력합니다.
+	testLogging {
+		events 'passed', 'skipped', 'failed'
+		exceptionFormat = 'full'
+	}
 }

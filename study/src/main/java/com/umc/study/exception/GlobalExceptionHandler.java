@@ -2,6 +2,7 @@ package com.umc.study.exception;
 
 import com.umc.study.controller.AuthController;
 import com.umc.study.controller.FavoriteController;
+import com.umc.study.controller.LegacyRatingController;
 import com.umc.study.controller.MemberController;
 import com.umc.study.controller.MovieRecordController;
 import com.umc.study.controller.RatingController;
@@ -17,7 +18,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.stream.Collectors;
 
 // 기존 도서 API의 ProblemDetail 계약은 유지하고 영화 회원/평점/즐겨찾기 API에 적용합니다.
-@RestControllerAdvice(assignableTypes = {MemberController.class, RatingController.class,
+@RestControllerAdvice(assignableTypes = {MemberController.class, RatingController.class, LegacyRatingController.class,
         AuthController.class, FavoriteController.class, MovieRecordController.class})
 public class GlobalExceptionHandler {
     @ExceptionHandler(ApiException.class)

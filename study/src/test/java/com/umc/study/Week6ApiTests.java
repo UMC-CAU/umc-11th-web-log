@@ -177,14 +177,14 @@ class Week6ApiTests {
     }
 
     @Test void duplicateRatingReturns409AndLeavesOneRow() throws Exception {
-        failure(createRating(1, "{\"movieId\":550,\"score\":3}"), 409, "RATING4091");
+        failure(createRating(1, "{\"movieId\":550,\"score\":3}"), 409, "RATING409_1");
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM rating WHERE member_id=1 AND movie_id=550", Long.class)).isEqualTo(1);
     }
 
     @Test void anotherMemberCannotModifyOrDeleteRating() throws Exception {
         failure(mvc.perform(patch("/members/2/ratings/1").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"score\":1}")), 403, "RATING4031");
-        failure(mvc.perform(delete("/members/2/ratings/1")), 403, "RATING4031");
+                .content("{\"score\":1}")), 403, "RATING403_1");
+        failure(mvc.perform(delete("/members/2/ratings/1")), 403, "RATING403_1");
         assertThat(ratings.existsById(1L)).isTrue();
         assertThat(jdbc.queryForObject("SELECT score FROM rating WHERE rating_id=1", Integer.class)).isEqualTo(5);
     }
@@ -192,8 +192,8 @@ class Week6ApiTests {
     @Test void missingRatingOrMemberReturns404() throws Exception {
         failure(createRating(999, "{\"movieId\":1,\"score\":3}"), 404, "MEMBER4041");
         failure(mvc.perform(patch("/members/1/ratings/999").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"score\":3}")), 404, "RATING4041");
-        failure(mvc.perform(delete("/members/1/ratings/999")), 404, "RATING4041");
+                .content("{\"score\":3}")), 404, "RATING404_1");
+        failure(mvc.perform(delete("/members/1/ratings/999")), 404, "RATING404_1");
         failure(mvc.perform(delete("/members/999/ratings/1")), 404, "MEMBER4041");
     }
 

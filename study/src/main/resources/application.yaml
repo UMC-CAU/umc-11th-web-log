@@ -16,3 +16,11 @@ spring:
 jwt:
   secret: ${JWT_SECRET:local-dev-only-jwt-secret-change-me-0123456789}
   access-expiration: ${JWT_ACCESS_EXPIRATION:3600}
+
+# Swagger UI: http://localhost:8080/swagger-ui.html, OpenAPI JSON: http://localhost:8080/v3/api-docs
+springdoc:
+  swagger-ui:
+    # 새로고침해도 Authorize에 넣은 토큰을 유지합니다.
+    persist-authorization: true
+    # 화면 아래 DTO 스키마 목록은 숨기고, 각 API의 예시 값으로 확인합니다.
+    default-models-expand-depth: -1

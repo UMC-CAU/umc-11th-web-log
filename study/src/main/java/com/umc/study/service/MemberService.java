@@ -2,6 +2,7 @@ package com.umc.study.service;
 
 import com.umc.study.dto.MemberResponse;
 import com.umc.study.dto.SignUpRequest;
+import com.umc.study.dto.UpdateMemberRequest;
 import com.umc.study.entity.Member;
 import com.umc.study.exception.ApiException;
 import com.umc.study.repository.MemberRepository;
@@ -34,5 +35,27 @@ public class MemberService {
         Member saved = members.saveAndFlush(new Member(request.email(),
                 passwordEncoder.encode(request.password()), request.nickname()));
         return new MemberResponse(saved.getMemberId(), saved.getEmail(), saved.getNickname());
+    }
+
+    @Transactional(readOnly = true)
+    public MemberResponse getMe(Long memberId) {
+        Member member = requireMember(memberId);
+        return new MemberResponse(member.getMemberId(), member.getEmail(), member.getNickname());
+    }
+
+    @Transactional
+    public MemberResponse updateMe(Long memberId, UpdateMemberRequest request) {
+        Member member = requireMember(memberId);
+        if (!member.getNickname().equals(request.nickname()) && members.existsByNickname(request.nickname())) {
+            throw new ApiException(HttpStatus.CONFLICT, "MEMBER4092", "이미 사용 중인 닉네임입니다.");
+        }
+        member.changeNickname(request.nickname());
+        members.flush();
+        return new MemberResponse(member.getMemberId(), member.getEmail(), member.getNickname());
+    }
+
+    private Member requireMember(Long memberId) {
+        return members.findById(memberId).orElseThrow(() ->
+                new ApiException(HttpStatus.NOT_FOUND, "MEMBER4041", "존재하지 않는 회원입니다."));
     }
 }
